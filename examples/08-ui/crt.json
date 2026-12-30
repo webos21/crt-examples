@@ -1,0 +1,26 @@
+{
+  "manifest_format": 1,
+  "package": { "name": "08-ui", "version": "0.1.0" },
+  "sdk": {
+    "profile": "full",
+    "version": "v0.6.0",
+    "target": "native",
+    "storage": "shared-immutable"
+  },
+  "include_dirs": ["include"],
+  "targets": [
+    {
+      "name": "ui",
+      "kind": "executable",
+      "sources": ["src/main/main.cpp", "src/main/counter.cpp"],
+      "sdk_libraries": ["crtui", "crtgfx"]
+    }
+  ],
+  "tests": [
+    {
+      "name": "counter-test",
+      "sources": ["src/test/counter_test.cpp", "src/main/counter.cpp"],
+      "sdk_libraries": ["crtui"]
+    }
+  ]
+}

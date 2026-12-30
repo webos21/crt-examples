@@ -1,0 +1,31 @@
+{
+  "manifest_format": 1,
+  "package": { "name": "02-hello-cpp", "version": "0.1.0" },
+  "sdk": {
+    "profile": "dev",
+    "version": "v0.6.0",
+    "target": "native",
+    "storage": "shared-immutable"
+  },
+  "include_dirs": ["include"],
+  "targets": [
+    {
+      "name": "greeting",
+      "kind": "static-library",
+      "sources": ["src/main/greeting.cpp"]
+    },
+    {
+      "name": "hello-cpp",
+      "kind": "executable",
+      "sources": ["src/main/main.cpp"],
+      "dependencies": ["greeting"]
+    }
+  ],
+  "tests": [
+    {
+      "name": "greeting-test",
+      "sources": ["src/test/greeting_test.cpp"],
+      "dependencies": ["greeting"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "manifest_format": 1,
+  "package": { "name": "06-graphics", "version": "0.1.0" },
+  "sdk": {
+    "profile": "full",
+    "version": "v0.6.0",
+    "target": "native",
+    "storage": "shared-immutable"
+  },
+  "include_dirs": ["include"],
+  "targets": [
+    {
+      "name": "graphics",
+      "kind": "executable",
+      "sources": ["src/main/main.cpp", "src/main/scene.cpp"],
+      "sdk_libraries": ["crtgfx_skia"]
+    }
+  ],
+  "tests": [
+    {
+      "name": "scene-test",
+      "sources": ["src/test/scene_test.cpp", "src/main/scene.cpp"],
+      "sdk_libraries": ["crtgfx_skia"]
+    }
+  ]
+}

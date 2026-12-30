@@ -1,0 +1,41 @@
+# CRT Examples
+
+`crt-examples` is an independent consumer of the public CRT SDK. It will host small applications, tutorials, a reference Showcase, and acceptance tests that exercise the SDK as an external developer receives it. Every example uses public headers, libraries, and released tools from a checkout of this repository alone.
+
+Build Hello C and Hello C++ with the public Development SDK, or open the Graphics, Media, UI, and Web examples with the Full SDK. See [STATUS](STATUS.md) for current coverage and [TODO](TODO.md) for implementation order.
+
+## Repositories
+
+| Repository | Responsibility and issue ownership |
+| --- | --- |
+| [CRT](https://github.com/webos21/crt) | Produces the runtime and SDK. Owns libc, PAL, graphics, media, UI, and Web runtime defects. Its internal examples support runtime development and regression testing. |
+| [CRT-CLI](https://github.com/webos21/crt-cli) | Owns SDK installation and selection, application build and link behavior, and CLI run and packaging interfaces. |
+| [CRT for VS Code](https://github.com/webos21/crt-vscode) | Owns editor integration, including clangd, tasks, and launching projects from VS Code. |
+| `crt-examples` | Owns public API sample code, tutorials, the Showcase, and external SDK acceptance. |
+
+## Example projects
+
+| Project | SDK profile | Consumer scenario |
+| --- | --- | --- |
+| [01-hello-c](examples/01-hello-c/README.md) | Dev | C entry point, libc, and CLI execution |
+| [02-hello-cpp](examples/02-hello-cpp/README.md) | Dev | C++ standard library, ABI, and CLI execution |
+| [03-filesystem](examples/03-filesystem/README.md) | Dev | Portable file and directory operations |
+| [04-threading](examples/04-threading/README.md) | Dev | Thread creation, synchronization, and cleanup |
+| [05-network](examples/05-network/README.md) | Dev | HTTP against a controlled endpoint |
+| [06-graphics](examples/06-graphics/README.md) | Full | Native window, Skia, and GPU rendering |
+| [07-media](examples/07-media/README.md) | Full | FFmpeg-backed playback |
+| [08-ui](examples/08-ui/README.md) | Full | `crtui` widgets and input handling |
+| [09-web](examples/09-web/README.md) | Full | CRT WebView and its worker runtime |
+| [crt-showcase](showcase/crt-showcase/README.md) | Full | Integrated graphics, media, UI, and Web reference app |
+
+Each implemented project will be buildable from its own directory and carry its own `crt.json`, `crt.lock`, and reviewed SDK pin. All projects live in this repository as regular directories.
+
+## Documentation
+
+- [Getting started](docs/getting-started.md) covers installing the public tools and launching the examples.
+- [Compatibility](docs/compatibility.md) records the baseline versions, project pin policy, and host coverage goals.
+- [Acceptance](docs/acceptance/README.md) defines how to verify independent build, launch, and package relocation.
+- [Tests](tests/README.md), [scripts](scripts/README.md), and [workflows](.github/workflows/README.md) describe where the acceptance automation will live.
+- [History](HISTORY.md) records completed work.
+
+Project code and documentation are licensed under [Apache-2.0](LICENSE), unless otherwise noted. SDK components and third-party assets retain their own license and notice requirements.
