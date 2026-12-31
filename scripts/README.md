@@ -12,4 +12,4 @@ The builder downloads the exact releases in [acceptance-pins.json](acceptance-pi
 
 To replay with pre-downloaded inputs, pass `--release-cache /path/to/cache`. Place the CLI archive, signed checksum list, and their signatures under `cli/`. Place each SDK's archive, release manifest, toolchain contract, and their signatures under `dev/` or `full/`. Cached files undergo the same verification as downloads.
 
-The runtime container receives the package archives and the replay driver. It unpacks each archive into a new path containing spaces and launches it from a working directory outside the bundle. See the [package layout and checks](../tests/distribution/README.md).
+The Docker client copies the packages from the build container into the caller's output directory. The runtime container receives that directory read-only and unpacks each archive into a new path containing spaces. It launches each app from a working directory outside the bundle. See the [package layout and checks](../tests/distribution/README.md).

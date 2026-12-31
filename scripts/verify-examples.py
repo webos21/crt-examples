@@ -243,6 +243,7 @@ def stage_package(project, local, app, sdk, contract, pin, cli_pin, staging, out
 
 
 def build_projects(suite, output, cache):
+    output.mkdir(parents=True, exist_ok=True)
     scripts = Path('/checkout/scripts')
     pins = json.loads((scripts / 'acceptance-pins.json').read_text())
     require(pins['host'] == f'{platform.system().lower()}-{platform.machine()}', 'Unexpected builder host')
@@ -395,23 +396,31 @@ def verify(suite, output, cache):
     repo = script.parents[1]
     output.mkdir(parents=True, exist_ok=True)
     require(not any(output.iterdir()), f'Output directory must be empty: {output}')
-    docker = ['docker', 'run', '--rm', '--platform', 'linux/amd64', '--cap-drop', 'ALL',
-              '--security-opt', 'no-new-privileges']
+    isolation = ['--platform', 'linux/amd64', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges']
     image = {stage: f'crt-examples-acceptance-{stage}:linux-x64' for stage in ('builder', 'runtime')}
     for stage, tag in image.items():
         with (script.parent / 'acceptance.Dockerfile').open('rb') as recipe:
             subprocess.run(['docker', 'build', '--platform', 'linux/amd64', '--target', stage, '--tag', tag, '-'],
                            stdin=recipe, check=True)
 
-    def mount(source, target, readonly=True):
-        return ['--mount', f'type=bind,source={source},target={target}' + (',readonly' if readonly else '')]
+    def mount(source, target):
+        return ['--mount', f'type=bind,source={source},target={target},readonly']
 
     cache_mount = mount(cache, '/release-cache') if cache else []
     cache_option = ['--release-cache', '/release-cache'] if cache else []
-    subprocess.run([*docker, *mount(repo, '/checkout'), *mount(output, '/artifacts', False), *cache_mount,
-                    image['builder'], 'python3', '-u', '/checkout/scripts/verify-examples.py', 'build',
-                    '--suite', suite, '--output', '/artifacts', *cache_option], check=True)
-    launch = [*docker, '--network', 'none', '--read-only', '--tmpfs', '/tmp:rw,exec,nosuid,nodev,size=1g',
+    builder = command('docker', 'create', *isolation, *mount(repo, '/checkout'), *cache_mount,
+                      image['builder'], 'python3', '-u', '/checkout/scripts/verify-examples.py', 'build',
+                      '--suite', suite, '--output', '/artifacts', *cache_option).stdout.strip()
+    try:
+        result = subprocess.run(['docker', 'start', '--attach', builder])
+        # Copy artifacts as the Docker client user, including any completed bundles from a failed build.
+        subprocess.run(['docker', 'cp', f'{builder}:/artifacts/.', output], check=result.returncode == 0)
+        result.check_returncode()
+    finally:
+        subprocess.run(['docker', 'rm', '--force', builder], stdout=subprocess.DEVNULL)
+
+    launch = ['docker', 'run', '--rm', *isolation, '--network', 'none', '--read-only',
+              '--tmpfs', '/tmp:rw,exec,nosuid,nodev,size=1g',
               *mount(script, '/verify-examples.py'), *mount(output, '/artifacts'), image['runtime'],
               'python3', '-u', '/verify-examples.py', 'replay', '--suite', suite, '--output', '/artifacts']
     with (output / 'relocation.log').open('w', encoding='utf-8') as log:
