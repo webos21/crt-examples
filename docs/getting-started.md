@@ -1,27 +1,44 @@
 # Getting started
 
-Start with [Hello C](../examples/01-hello-c/README.md) or [Hello C++](../examples/02-hello-cpp/README.md) for the Dev SDK. Use [Graphics](../examples/06-graphics/README.md), [Media](../examples/07-media/README.md), [UI](../examples/08-ui/README.md), or [Web](../examples/09-web/README.md) to open a native window with the Full SDK. Each project builds independently using the public SDK and CRT-CLI releases.
+Use CRT-CLI 0.7.0 with Dev SDK 0.6.0 for [Hello C](../examples/01-hello-c/README.md) and [Hello C++](../examples/02-hello-cpp/README.md). Use Full SDK 0.6.0 serial 2 for the graphics, media, UI, and Web examples and the [CRT Showcase](../showcase/crt-showcase/README.md).
 
-The [CRT Showcase](../showcase/crt-showcase/README.md) brings graphics, native controls, MediaView, and WebView together in a single Full SDK application.
+| Quick Start | Repository evidence |
+| --- | --- |
+| [Linux](quick-start/linux.md) | x86_64 headless builds, tests, and relocated packages. The guide also lists the upstream ARM64 releases. |
+| [macOS](quick-start/macos.md) | ARM64 headless builds and native Full SDK windows, including the Showcase. |
+| [Windows](quick-start/windows.md) | Upstream x64 and ARM64 tooling and a first-build recipe. Repository runs are unverified. |
 
-## Prepare the public tools
+Clone the examples and run the Quick Start commands from the repository root.
 
-1. Choose the signed CRT-CLI 0.7.0 and the Dev SDK 0.6.0 assets for your host. Graphics, media, UI, Web, and the Showcase use Full SDK 0.6.0 serial 2. [Versioned host downloads](https://github.com/webos21/crt-cli#download-crt-cli-070)
-2. Verify the release assets using the trusted publisher key and the published signatures and digests. Keep the SDK archive, its release manifest, and the corresponding toolchain contract together. The CLI installation command needs the full release-manifest SHA-256. [Publisher verification guide](https://github.com/webos21/crt/blob/main/docs/security/publisher_signing.md) · [SDK release records](https://github.com/webos21/crt/blob/main/docs/acceptance/release_qualification.md)
-3. Install the required external Clang/LLVM tools and host OS SDK. Put the verified CLI on `PATH` or invoke it by absolute path. Use absolute paths to Clang, Clang++, the linker, and the archiver. The Linux replay used `ld.lld` and `llvm-ar`. The macOS replay used Xcode's `ld` and `ar`, with an explicit `--os-sdk` pointing to the macOS SDK. On Windows, provide the OS SDK import-library path through `CRT_WINDOWS_SDK_LIBPATH` or `--os-sdk`. [CRT-CLI local workflow](https://github.com/webos21/crt-cli#try-the-local-workflow)
+```sh
+git clone https://github.com/webos21/crt-examples.git
+cd crt-examples
+```
 
-## Install the SDK and choose an example
+## Verify and install the releases
 
-Replace the angle-bracket placeholders with your verified inputs. Use the [Dev SDK pins](acceptance/ex-01-hello.md#release-pins) or [Full SDK serial-2 pins](acceptance/ex-02-graphics-ui.md#release-pins) for the exact manifest digest and SDK content identity on Linux/x86_64 and macOS/ARM64.
+1. Download the CLI archive, its checksum file, and both detached signatures. For each SDK profile, download the SDK archive, release manifest, named toolchain contract, and their signatures. Keep CLI and SDK files in separate directories so their checksum files can keep their original names. [Host release links](https://github.com/webos21/crt-cli#download-crt-cli-070)
+2. Verify signatures and SHA-256 digests before extracting the CLI or installing the SDK. Verify the publisher public key against the independently published fingerprint. Use the reviewed release identities in the host guides. [Publisher verification commands and fingerprint](https://github.com/webos21/crt/blob/main/docs/security/publisher_signing.md)
+3. Extract the verified CLI archive, put its executable on `PATH`, and confirm `crt-cli --version` reports `0.7.0`. Install the SDK with the command below on Linux or macOS. The Windows guide includes the same install in PowerShell.
 
-```text
+Set `sdk_archive`, `sdk_manifest`, `manifest_sha256`, and `publisher_key` to the verified archive path, manifest path, manifest digest, and trusted PEM path. Repeat the install for each profile you plan to use.
+
+```sh
 crt-cli --version
-crt-cli sdk install --archive <archive> --release-manifest <manifest> --release-manifest-sha256 <manifest-sha256> --publisher-key <trusted-public-key> --signature <archive.sig>
+crt-cli sdk install --archive "$sdk_archive" --release-manifest "$sdk_manifest" \
+  --release-manifest-sha256 "$manifest_sha256" --publisher-key "$publisher_key" \
+  --signature "$sdk_archive.sig"
 crt-cli sdk list
 ```
 
-Confirm the CLI reports `0.7.0` and the installed SDK matches the pinned identity. Open either example directory and follow its build, test, and run commands. The first successful build resolves that working copy's `crt.lock` for the selected SDK and toolchain. The checked-in lock starts unresolved so the same project can be opened on either host.
+Set `sdk_id` to the installed directory name shown by `sdk list` and verify the installed contents.
+
+```sh
+crt-cli sdk verify "$sdk_id"
+```
+
+Use the **SDK content SHA-256** with `build --sdk`. The first build records the selected SDK and tool identities in the project lock. Subsequent `test` and `run` commands use that binding. Use `crt-cli configure` to change the binding of a project already set up. [Pin policy](compatibility.md#project-pins)
 
 ## Open a project in VS Code
 
-Install the signed CRT for VS Code 0.5.0 release with **Extensions: Install from VSIX...**. Open a trusted folder containing `crt.json`, set `crt.cliPath` to the absolute path of the verified CLI, and use **CRT: Project Info** to inspect SDK selection before running **CRT: Build** or **CRT: Run**. [Extension installation and verified hosts](https://github.com/webos21/crt-vscode#install-050)
+Install the signature-verified CRT for VS Code 0.5.0 with **Extensions: Install from VSIX...**. Open a trusted folder containing `crt.json`, set `crt.cliPath` to the absolute path of the CLI, and use **CRT: Project Info** to inspect the selection before **CRT: Build** or **CRT: Run**. The macOS Showcase replay also checked compilation database export and clangd. [Extension downloads](https://github.com/webos21/crt-vscode#install-050) · [Showcase editor replay](acceptance/ex-04-showcase.md#published-vs-code-extension)

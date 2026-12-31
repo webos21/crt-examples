@@ -18,14 +18,18 @@ CRT-CLI 0.7.0 consumes the installable serial-2 Full SDK artifacts. Use the exac
 - Preserve the CLI-generated format for `crt.lock`. A CLI-generated unresolved lock is portable. Resolve the exact host-specific inputs in the working copy from the reviewed project pin. Keep machine-local paths in the CLI's ignored local configuration and retain the resolved lock with the corresponding acceptance evidence. [CRT-CLI SDK selection and lock contract](https://github.com/webos21/crt-cli/blob/main/docs/reference/bootstrap_contract.md#sdk-store-and-exact-inputs)
 - Update pins per project with an explicit change and a replay on the affected host and profile. Keep the stable pins in CI and give release-candidate jobs their own inputs and results.
 
-## Host coverage goals
+## Verified coverage
 
-| Host | Planned coverage | Repository evidence |
-| --- | --- | --- |
-| Linux/x86_64 | Initial CI host for all implemented examples and the Showcase | [Public SDK installation and offline package replay](acceptance/ex-05-distribution.md) passed for six examples and Showcase in amd64 containers |
-| macOS/ARM64 | Native GUI and Full SDK consumers | [Hello C and C++](acceptance/ex-01-hello.md), headless and desktop [Graphics and UI](acceptance/ex-02-graphics-ui.md), [Media and Web](acceptance/ex-03-media-web.md), and [Showcase](acceptance/ex-04-showcase.md) |
-| Windows/x64 | Native GUI and Web worker launch | Pending |
-| Linux/ARM64 | C/C++, headless tests, and GUI where supported | Pending |
-| Windows/ARM64 | C/C++ and supported Full SDK components | Pending |
+The table records this repository's results for the release baseline above. **Unverified** means there is no recorded repository run for that host and mode.
 
-The upstream CLI release replay covers Dev and Full SDK applications in hosted sessions. Upstream desktop and editor checks have their own host coverage. This repository records a pass for a specific host, project, and test mode once it has an [acceptance result](acceptance/README.md). [CRT-CLI 0.7.0 release replay](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#cli-070-public-release-with-dev-and-full-sdk-060-p2-04-2026-12-30) · [CRT for VS Code release coverage](https://github.com/webos21/crt-vscode#install-050)
+| Host | Dev build, test, run | Full build and headless run | Native desktop | Relocated packages | Showcase VSIX |
+| --- | --- | --- | --- | --- | --- |
+| [Linux/x86_64](quick-start/linux.md) | Passed · Hello C and C++ | Passed · Graphics, Media, UI, Web, Showcase | Unverified | Passed · all seven apps in an offline Ubuntu 26.04 container, including [GitHub Actions](acceptance/ex-05-distribution.md#github-actions) | Unverified |
+| [macOS/ARM64](quick-start/macos.md) | Passed · [Hello C and C++](acceptance/ex-01-hello.md) | Passed · Graphics, Media, UI, Web, Showcase | Passed · [Graphics and UI](acceptance/ex-02-graphics-ui.md), [Media and Web](acceptance/ex-03-media-web.md), [Showcase](acceptance/ex-04-showcase.md) | Unverified | Passed · [Build, Run, compilation database, and clangd](acceptance/ex-04-showcase.md#published-vs-code-extension) |
+| [Linux/ARM64](quick-start/linux.md) | Unverified | Unverified | Unverified | Unverified | Unverified |
+| [Windows/x64](quick-start/windows.md) | Unverified | Unverified | Unverified | Unverified | Unverified |
+| [Windows/ARM64](quick-start/windows.md) | Unverified | Unverified | Unverified | Unverified | Unverified |
+
+Native macOS acceptance covered Metal presentation, resize, pointer and keyboard input, local video and Web content, and Web worker shutdown. The Showcase also verified local and loopback HTTP playback. Linux CI verified headless behavior and the bundled Web worker shutdown in the relocated Web and Showcase archives. [Native Showcase evidence](acceptance/ex-04-showcase.md#macos-desktop-replay) · [Distribution evidence](acceptance/ex-05-distribution.md#results)
+
+Upstream tracks its own CLI and SDK replays and editor coverage for the published hosts. [CRT-CLI 0.7.0 release replay](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#cli-070-public-release-with-dev-and-full-sdk-060-p2-04-2026-12-30) · [CRT for VS Code release coverage](https://github.com/webos21/crt-vscode#install-050)

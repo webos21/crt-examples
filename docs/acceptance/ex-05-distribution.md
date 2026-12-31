@@ -16,6 +16,15 @@ The 2026-12-31 replay used an Ubuntu 26.04.1 LTS x86_64 container on macOS/ARM64
 
 The full run verified the CLI project locks after rebuilding from the relocated SDK store. All seven archives passed SHA-256 verification and launched in the runtime-only container. The Web and Showcase apps reported Web worker shutdown in 563 ms and 582 ms respectively. Separate clean runs with `--suite examples` and `--suite showcase` also passed. The replay checks headless behavior on Linux. [Native Showcase results](ex-04-showcase.md)
 
+## GitHub Actions
+
+Both workflows passed on 2026-12-31 UTC at `2fddd85a0f88baac56ead66810265beaa4402846`. They ran on GitHub-hosted `ubuntu-24.04` runners using the pinned Ubuntu 26.04 x86_64 builder and runtime images. [Tested commit](https://github.com/webos21/crt-examples/commit/2fddd85a0f88baac56ead66810265beaa4402846)
+
+| Workflow | Hosted result | Uploaded artifact |
+| --- | --- | --- |
+| [Examples CI](https://github.com/webos21/crt-examples/actions/runs/52902501629) | Passed · six relocated example packages. The Web example rendered its bundled page and all three observed workers exited. | [`crt-examples-linux-x86_64`](https://github.com/webos21/crt-examples/actions/runs/52902501629/artifacts/18302759543) |
+| [Showcase CI](https://github.com/webos21/crt-examples/actions/runs/52902501740) | Passed · the relocated Showcase tested composition, playback controls, and the exit of all three observed Web workers. | [`crt-showcase-linux-x86_64`](https://github.com/webos21/crt-examples/actions/runs/52902501740/artifacts/18304721207) |
+
 ## Replay
 
 ```sh
@@ -28,4 +37,4 @@ The packager stages the primary apps, assets, and notices. For Web and Showcase 
 
 The runtime image has the host libraries and the replay driver. It receives the archives read-only, checks their SHA-256 values, extracts each package under a path containing spaces, and starts it from a separate working directory. Network access is disabled and the SDK store, compiler, source checkout, and original build outputs are absent. The two Web-enabled packages also verify the paths and exit of the three bundled worker processes.
 
-The [Examples and Showcase workflows](../../.github/workflows/README.md) use the same driver on GitHub's Ubuntu x86_64 runner. They upload each app archive and checksum, the relocation log, and `build-results.json` with the resolved project locks and test outcomes. The recorded runs used local Docker. GitHub-hosted results are pending.
+The [Examples and Showcase workflows](../../.github/workflows/README.md) use the same driver and upload each app archive and checksum, the relocation log, and `build-results.json` with the resolved project locks and test outcomes.

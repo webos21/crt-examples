@@ -24,6 +24,8 @@ The headless `showcase-test` checked reference pixels for the dashboard and all 
 
 The macOS linker reported the SDK's deprecated `-force_symbols_[not_]weak_list` option and duplicate `-lobjc` arguments. The builds and tests completed successfully.
 
+The replay captured the window after pausing the bundled clip at frame 30 and during HTTP playback. Both captures show the graph, transport controls, MediaView, and WebView in the native window. [Paused bundled playback](../images/showcase/macos-bundled-paused.png) · [HTTP playback](../images/showcase/macos-http-playing.png)
+
 ### Published VS Code extension
 
 The signed `webos21.crt-vscode` 0.5.0 VSIX (SHA-256 `5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) was installed into an isolated VS Code 1.151.1 ARM64 profile. The replay opened a fresh copy of the project with the pinned SDK and tool paths declared in its local `.sdk.json`. Workspace trust prompts were disabled in the test profile. The extension's Build approval dialog was accepted, and **CRT: Build** and **CRT: Run** each exited `0`. The Run task opened the native Showcase, and the observed Web worker PIDs were gone after the window closed. [Published VSIX](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)

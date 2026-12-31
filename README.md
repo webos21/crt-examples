@@ -28,12 +28,13 @@ Build Hello C and Hello C++ with the public Development SDK, or open the Graphic
 | [09-web](examples/09-web/README.md) | Full | CRT WebView and its worker runtime |
 | [crt-showcase](showcase/crt-showcase/README.md) | Full | Integrated graphics, media, UI, and Web reference app |
 
-Each implemented project will be buildable from its own directory and carry its own `crt.json`, `crt.lock`, and reviewed SDK pin. All projects live in this repository as regular directories.
+Each implemented project builds from its own directory and carries its own `crt.json`, `crt.lock`, and reviewed SDK pin.
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md) covers installing the public tools and launching the examples.
-- [Compatibility](docs/compatibility.md) records the baseline versions, project pin policy, and host coverage goals.
+- [Quick Starts](docs/getting-started.md) cover installing the public tools and launching the examples on [Linux](docs/quick-start/linux.md), [macOS](docs/quick-start/macos.md), and [Windows](docs/quick-start/windows.md).
+- [Compatibility](docs/compatibility.md) records the baseline releases and verified build, desktop, distribution, and editor coverage.
+- [Contributing](CONTRIBUTING.md) covers changes to examples and docs, host verification reports, and issue routing.
 - [Acceptance](docs/acceptance/README.md) defines how to verify independent build, launch, and package relocation.
 - [Linux distribution replay](tests/distribution/README.md) describes how to build an application archive and verify it in a runtime-only container.
 - [Tests](tests/README.md), [scripts](scripts/README.md), and [workflows](.github/workflows/README.md) describe the local and CI acceptance checks.
