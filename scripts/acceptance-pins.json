@@ -1,0 +1,37 @@
+{
+  "host": "linux-x86_64",
+  "publisher_spki_sha256": "59218576956e493476bc36f7385d8e01a03ff9b92946a531b013ad3937d43fa2",
+  "cli": {
+    "tag": "v0.7.0+linux.x64",
+    "version": "0.7.0",
+    "archive": "crt-cli-0.7.0-linux-x86_64.tar.xz",
+    "archive_sha256": "1eca8a5859b4f0839a27618d8ede07bb40db41fbeaa3e9bebeb0d27afeae736f",
+    "checksums": "SHA256SUMS-linux-x86_64"
+  },
+  "sdk": {
+    "dev": {
+      "tag": "v0.6.0+linux.x64",
+      "version": "v0.6.0",
+      "stage": "02-cxx",
+      "archive": "crt-v0.6.0-linux-x86_64-dev.tar.xz",
+      "archive_sha256": "7f9fe53e67b3c390a00b8fd08df932b9de2b4d279f3bc724622c1e686a714fea",
+      "manifest": "release-manifest-dev-linux-x86_64.json",
+      "manifest_sha256": "f3f314fbbccacb8cc0d43d163c776bbe07ed7bb8e56bd98bad747d852c97cab0",
+      "contract": "crt-v0.6.0-linux-x86_64-dev-toolchain.json",
+      "contract_sha256": "1c9c92233979ebebf0a6d8ef4bc9b604c7f07a1da00e7dc21150782c1cfeae3a",
+      "content_sha256": "7c6ee50d6d2ea9005830d4a45a1311ed6230ee2e46b93f893479e40088ab3ad3"
+    },
+    "full": {
+      "tag": "v0.6.0+full.linux.x64.2",
+      "version": "v0.6.0",
+      "stage": "06-web",
+      "archive": "crt-v0.6.0-linux-x86_64-06-web.tar.xz",
+      "archive_sha256": "9584ffd318b17b26730ff63bdd42f967b087ec2890280bbfeaa884e0811ac042",
+      "manifest": "release-manifest-linux-x86_64.json",
+      "manifest_sha256": "985f85cc7d5cfb4e383661dd644a15f33176c2dbf9cb597d4d0cfd829dca3b63",
+      "contract": "crt-v0.6.0-linux-x86_64-06-web-toolchain.json",
+      "contract_sha256": "1e166f635d4ddfead7f3893121323fcff941425fd09595dd19bcf94f9fadbbb4",
+      "content_sha256": "5e6b230d7347e1dfe8a8bf82cc085338baa1ac4e13be67fa4acf929cfcb4a304"
+    }
+  }
+}

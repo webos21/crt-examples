@@ -28,4 +28,6 @@ private:
         reader_{nullptr, crtmedia_demuxer_close};
 };
 
+bool verify_fixture(const char* executable);
+
 #endif

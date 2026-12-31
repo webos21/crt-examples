@@ -2,6 +2,8 @@
 
 Start with [Hello C](../examples/01-hello-c/README.md) or [Hello C++](../examples/02-hello-cpp/README.md) for the Dev SDK. Use [Graphics](../examples/06-graphics/README.md), [Media](../examples/07-media/README.md), [UI](../examples/08-ui/README.md), or [Web](../examples/09-web/README.md) to open a native window with the Full SDK. Each project builds independently using the public SDK and CRT-CLI releases.
 
+The [CRT Showcase](../showcase/crt-showcase/README.md) brings graphics, native controls, MediaView, and WebView together in a single Full SDK application.
+
 ## Prepare the public tools
 
 1. Choose the signed CRT-CLI 0.7.0 and the Dev SDK 0.6.0 assets for your host. Graphics, media, UI, Web, and the Showcase use Full SDK 0.6.0 serial 2. [Versioned host downloads](https://github.com/webos21/crt-cli#download-crt-cli-070)

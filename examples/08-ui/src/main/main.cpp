@@ -2,6 +2,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <memory>
 
 namespace {
@@ -13,7 +14,16 @@ int fail(const char* action, int result) {
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 2 && std::strcmp(argv[1], "--smoke") == 0) {
+        if (!verify_counter()) return EXIT_FAILURE;
+        std::puts("ui: pointer, keyboard and repaint verified");
+        return EXIT_SUCCESS;
+    }
+    if (argc != 1) {
+        std::fputs("Usage: ui [--smoke]\n", stderr);
+        return EXIT_FAILURE;
+    }
     const crtgfx_window_desc desc{"CRT UI Counter", 420, 236, 0};
     crtgfx_window* native = nullptr;
     int result = crtgfx_window_create(&desc, &native);

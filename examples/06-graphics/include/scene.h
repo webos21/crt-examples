@@ -5,4 +5,6 @@ class SkCanvas;
 
 void draw_scene(SkCanvas& canvas, int width, int height);
 
+bool verify_scene();
+
 #endif

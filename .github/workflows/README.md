@@ -1,8 +1,8 @@
 # CI workflows
 
-| Planned workflow | Coverage |
+| Workflow | Coverage |
 | --- | --- |
-| `examples-ci.yml` | Verify the public release inputs, then independently build, test, and run implemented feature examples. Start with Linux/x86_64. |
-| `showcase-ci.yml` | Build and smoke-test the Showcase, then add native GUI and package relocation jobs when the corresponding runners and packaging path are available. |
+| [`examples-ci.yml`](examples-ci.yml) | Verify and install the public Linux/x86_64 Dev and Full SDKs, then build, test, package, and replay the six implemented examples. |
+| [`showcase-ci.yml`](showcase-ci.yml) | Verify and install the public Linux/x86_64 Full SDK, then build, test, package, and replay the Showcase and its Web workers. |
 
-The workflows will share the [acceptance criteria](../../docs/acceptance/README.md) and report stable and candidate pins as separate jobs. Add YAML when the corresponding application and runnable checks land.
+Both workflows run on pushes to `main`, pull requests, and manual dispatch. They use the same [verification driver](../../scripts/README.md) as local replays and upload the per-app archives, checksums, and acceptance logs. They run the stable release pins with a runtime-only, offline relocation check. [Acceptance criteria](../../docs/acceptance/README.md)

@@ -2,8 +2,11 @@
 
 #include "include/core/SkCanvas.h"
 #include "include/core/SkPaint.h"
+#include "include/core/SkPixmap.h"
+#include "include/core/SkSurface.h"
 
 #include <algorithm>
+#include <cstdio>
 
 void draw_scene(SkCanvas& canvas, int width, int height) {
     const float scale = std::min(width / 640.0f, height / 360.0f);
@@ -28,4 +31,21 @@ void draw_scene(SkCanvas& canvas, int width, int height) {
     paint.setColor(0xfff7bd78);
     canvas.drawRoundRect(SkRect::MakeLTRB(314, 224, 432, 250), 13, 13, paint);
     canvas.restore();
+}
+
+bool verify_scene() {
+    const auto surface = SkSurfaces::Raster(SkImageInfo::MakeN32Premul(640, 360));
+    if (!surface) return false;
+    draw_scene(*surface->getCanvas(), 640, 360);
+
+    SkPixmap pixels;
+    if (!surface->peekPixels(&pixels) ||
+        pixels.getColor(0, 0) != 0xff10192a ||
+        pixels.getColor(175, 182) != 0xff628dff ||
+        pixels.getColor(221, 156) != 0xff59e4bf ||
+        pixels.getColor(370, 235) != 0xfff7bd78) {
+        std::fputs("Unexpected pixels in the Skia reference scene\n", stderr);
+        return false;
+    }
+    return true;
 }

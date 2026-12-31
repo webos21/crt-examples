@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <utility>
 
 namespace {
@@ -38,7 +39,12 @@ bool draw_video(const crtgfx_framebuffer& target, const VideoFrame& video) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    if (argc > 2) return fail("usage: media [local-video.mp4]");
+    if (argc == 2 && std::strcmp(argv[1], "--smoke") == 0) {
+        if (!verify_fixture(argv[0])) return EXIT_FAILURE;
+        std::puts("media: 48 fixture frames decoded to EOF");
+        return EXIT_SUCCESS;
+    }
+    if (argc > 2) return fail("usage: media [--smoke | local-video.mp4]");
     Clip clip;
     const std::string path = argc == 2 ? argv[1] : fixture_path(argv[0]);
     if (clip.open(path.c_str()) != CRTMEDIA_OK) {

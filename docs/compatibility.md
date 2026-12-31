@@ -22,8 +22,8 @@ CRT-CLI 0.7.0 consumes the installable serial-2 Full SDK artifacts. Use the exac
 
 | Host | Planned coverage | Repository evidence |
 | --- | --- | --- |
-| Linux/x86_64 | Initial CI host for all implemented examples and the Showcase | [Hello C and C++](acceptance/ex-01-hello.md), headless [Graphics and UI](acceptance/ex-02-graphics-ui.md) and [Media and Web](acceptance/ex-03-media-web.md) in an amd64 container |
-| macOS/ARM64 | Native GUI and Full SDK consumers | [Hello C and C++](acceptance/ex-01-hello.md), headless and desktop [Graphics and UI](acceptance/ex-02-graphics-ui.md) and [Media and Web](acceptance/ex-03-media-web.md) |
+| Linux/x86_64 | Initial CI host for all implemented examples and the Showcase | [Public SDK installation and offline package replay](acceptance/ex-05-distribution.md) passed for six examples and Showcase in amd64 containers |
+| macOS/ARM64 | Native GUI and Full SDK consumers | [Hello C and C++](acceptance/ex-01-hello.md), headless and desktop [Graphics and UI](acceptance/ex-02-graphics-ui.md), [Media and Web](acceptance/ex-03-media-web.md), and [Showcase](acceptance/ex-04-showcase.md) |
 | Windows/x64 | Native GUI and Web worker launch | Pending |
 | Linux/ARM64 | C/C++, headless tests, and GUI where supported | Pending |
 | Windows/ARM64 | C/C++ and supported Full SDK components | Pending |

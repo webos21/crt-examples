@@ -4,6 +4,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <memory>
 
 namespace {
@@ -15,7 +16,16 @@ int fail(const char* action, int result) {
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 2 && std::strcmp(argv[1], "--smoke") == 0) {
+        if (!verify_scene()) return EXIT_FAILURE;
+        std::puts("graphics: raster scene verified");
+        return EXIT_SUCCESS;
+    }
+    if (argc != 1) {
+        std::fputs("Usage: graphics [--smoke]\n", stderr);
+        return EXIT_FAILURE;
+    }
     const crtgfx_window_desc desc{"CRT Graphics", 640, 360, CRTGFX_WINDOW_GPU_PRESENTATION};
     crtgfx_window* native = nullptr;
     int result = crtgfx_window_create(&desc, &native);

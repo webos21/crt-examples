@@ -1,0 +1,29 @@
+name: Examples CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify SDK, build packages, and replay relocated examples
+        run: python3 scripts/verify-examples.py verify --suite examples --output "$RUNNER_TEMP/crt-example-packages"
+      - name: Upload packages and acceptance evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: crt-examples-linux-x86_64
+          path: ${{ runner.temp }}/crt-example-packages/
+          if-no-files-found: ignore
+          compression-level: 0

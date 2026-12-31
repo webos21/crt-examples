@@ -1,8 +1,8 @@
 # CRT Examples
 
-`crt-examples` is an independent consumer of the public CRT SDK. It will host small applications, tutorials, a reference Showcase, and acceptance tests that exercise the SDK as an external developer receives it. Every example uses public headers, libraries, and released tools from a checkout of this repository alone.
+`crt-examples` is an independent consumer of the public CRT SDK. The examples, Showcase, and acceptance tests exercise the SDK as an external developer receives it. Every example uses public headers, libraries, and released tools from a checkout of this repository alone.
 
-Build Hello C and Hello C++ with the public Development SDK, or open the Graphics, Media, UI, and Web examples with the Full SDK. See [STATUS](STATUS.md) for current coverage and [TODO](TODO.md) for implementation order.
+Build Hello C and Hello C++ with the public Development SDK, or open the Graphics, Media, UI, and Web examples with the Full SDK. The [CRT Showcase](showcase/crt-showcase/README.md) combines the Full SDK features in a single native window. See [STATUS](STATUS.md) for current coverage and [TODO](TODO.md) for implementation order.
 
 ## Repositories
 
@@ -35,7 +35,8 @@ Each implemented project will be buildable from its own directory and carry its 
 - [Getting started](docs/getting-started.md) covers installing the public tools and launching the examples.
 - [Compatibility](docs/compatibility.md) records the baseline versions, project pin policy, and host coverage goals.
 - [Acceptance](docs/acceptance/README.md) defines how to verify independent build, launch, and package relocation.
-- [Tests](tests/README.md), [scripts](scripts/README.md), and [workflows](.github/workflows/README.md) describe where the acceptance automation will live.
+- [Linux distribution replay](tests/distribution/README.md) describes how to build an application archive and verify it in a runtime-only container.
+- [Tests](tests/README.md), [scripts](scripts/README.md), and [workflows](.github/workflows/README.md) describe the local and CI acceptance checks.
 - [History](HISTORY.md) records completed work.
 
 Project code and documentation are licensed under [Apache-2.0](LICENSE), unless otherwise noted. SDK components and third-party assets retain their own license and notice requirements.

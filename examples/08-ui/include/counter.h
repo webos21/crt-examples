@@ -26,4 +26,6 @@ private:
     unsigned count_ = 0;
 };
 
+bool verify_counter();
+
 #endif

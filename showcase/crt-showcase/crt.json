@@ -1,0 +1,26 @@
+{
+  "manifest_format": 1,
+  "package": { "name": "crt-showcase", "version": "0.1.0" },
+  "sdk": {
+    "profile": "full",
+    "version": "v0.6.0",
+    "target": "native",
+    "storage": "shared-immutable"
+  },
+  "include_dirs": ["include"],
+  "targets": [
+    {
+      "name": "crt-showcase",
+      "kind": "executable",
+      "sources": ["src/main/main.cpp", "src/main/showcase.cpp", "src/main/dashboard.cpp", "src/main/playback.cpp"],
+      "sdk_libraries": ["crtui_skia", "crtmedia", "crtweb_view"]
+    }
+  ],
+  "tests": [
+    {
+      "name": "showcase-test",
+      "sources": ["src/test/showcase_test.cpp", "src/main/showcase.cpp", "src/main/dashboard.cpp", "src/main/playback.cpp"],
+      "sdk_libraries": ["crtui_skia", "crtmedia", "crtweb_view"]
+    }
+  ]
+}
