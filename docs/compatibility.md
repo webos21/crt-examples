@@ -24,8 +24,8 @@ The table records this repository's results for the release baseline above. **Un
 
 | Host | Dev build, test, run | Full build and headless run | Native desktop | Relocated packages | Showcase VSIX |
 | --- | --- | --- | --- | --- | --- |
-| [Linux/x86_64](quick-start/linux.md) | Passed · Hello C and C++ | Passed · Graphics, Media, UI, Web, Showcase | Unverified | Passed · all seven apps in an offline Ubuntu 26.04 container, including [GitHub Actions](acceptance/ex-05-distribution.md#github-actions) | Unverified |
-| [macOS/ARM64](quick-start/macos.md) | Passed · [Hello C and C++](acceptance/ex-01-hello.md) | Passed · Graphics, Media, UI, Web, Showcase | Passed · [Graphics and UI](acceptance/ex-02-graphics-ui.md), [Media and Web](acceptance/ex-03-media-web.md), [Showcase](acceptance/ex-04-showcase.md) | Unverified | Passed · [Build, Run, compilation database, and clangd](acceptance/ex-04-showcase.md#published-vs-code-extension) |
+| [Linux/x86_64](quick-start/linux.md) | Passed · [Hello C and C++](acceptance/ex-01-hello.md), [Filesystem, Threading, Network](acceptance/dev-core-examples.md) | Passed · Graphics, Media, UI, Web, Showcase | Unverified | Passed · [nine examples locally](acceptance/dev-core-examples.md#examples-ci-replay) and [Showcase on GitHub Actions](acceptance/ex-05-distribution.md#github-actions) | Unverified |
+| [macOS/ARM64](quick-start/macos.md) | Passed · [Hello C and C++](acceptance/ex-01-hello.md), [Filesystem, Threading, Network](acceptance/dev-core-examples.md) | Passed · Graphics, Media, UI, Web, Showcase | Passed · [Graphics and UI](acceptance/ex-02-graphics-ui.md), [Media and Web](acceptance/ex-03-media-web.md), [Showcase](acceptance/ex-04-showcase.md) | Unverified | Passed · [Build, Run, compilation database, and clangd](acceptance/ex-04-showcase.md#published-vs-code-extension) |
 | [Linux/ARM64](quick-start/linux.md) | Unverified | Unverified | Unverified | Unverified | Unverified |
 | [Windows/x64](quick-start/windows.md) | Unverified | Unverified | Unverified | Unverified | Unverified |
 | [Windows/ARM64](quick-start/windows.md) | Unverified | Unverified | Unverified | Unverified | Unverified |

@@ -19,9 +19,9 @@ Build Hello C and Hello C++ with the public Development SDK, or open the Graphic
 | --- | --- | --- |
 | [01-hello-c](examples/01-hello-c/README.md) | Dev | C entry point, libc, and CLI execution |
 | [02-hello-cpp](examples/02-hello-cpp/README.md) | Dev | C++ standard library, ABI, and CLI execution |
-| [03-filesystem](examples/03-filesystem/README.md) | Dev | Portable file and directory operations |
-| [04-threading](examples/04-threading/README.md) | Dev | Thread creation, synchronization, and cleanup |
-| [05-network](examples/05-network/README.md) | Dev | HTTP against a controlled endpoint |
+| [03-filesystem](examples/03-filesystem/README.md) | Dev | Binary file round-trip, directory listing, and cleanup |
+| [04-threading](examples/04-threading/README.md) | Dev | Mutex-protected sum and worker joins |
+| [05-network](examples/05-network/README.md) | Dev | SDK libcurl HTTP response and timeout on loopback |
 | [06-graphics](examples/06-graphics/README.md) | Full | Native window, Skia, and GPU rendering |
 | [07-media](examples/07-media/README.md) | Full | FFmpeg-backed playback |
 | [08-ui](examples/08-ui/README.md) | Full | `crtui` widgets and input handling |

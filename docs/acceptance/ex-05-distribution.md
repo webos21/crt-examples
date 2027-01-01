@@ -38,3 +38,5 @@ The packager stages the primary apps, assets, and notices. For Web and Showcase 
 The runtime image has the host libraries and the replay driver. It receives the archives read-only, checks their SHA-256 values, extracts each package under a path containing spaces, and starts it from a separate working directory. Network access is disabled and the SDK store, compiler, source checkout, and original build outputs are absent. The two Web-enabled packages also verify the paths and exit of the three bundled worker processes.
 
 The [Examples and Showcase workflows](../../.github/workflows/README.md) use the same driver and upload each app archive and checksum, the relocation log, and `build-results.json` with the resolved project locks and test outcomes.
+
+The Examples suite now also covers filesystem, threading, and network. [Expanded suite acceptance](dev-core-examples.md)

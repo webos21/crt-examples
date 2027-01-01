@@ -1,0 +1,49 @@
+{
+  "manifest_format": 1,
+  "package": {
+    "name": "05-network",
+    "version": "0.1.0"
+  },
+  "sdk": {
+    "profile": "dev",
+    "version": "v0.6.0",
+    "target": "native",
+    "storage": "shared-immutable"
+  },
+  "include_dirs": [
+    "include"
+  ],
+  "targets": [
+    {
+      "name": "network",
+      "kind": "executable",
+      "sources": [
+        "src/main/main.c",
+        "src/main/loopback.c"
+      ],
+      "sdk_libraries": [
+        "curl",
+        "mbedtls",
+        "mbedx509",
+        "mbedcrypto",
+        "z"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "loopback-test",
+      "sources": [
+        "src/test/loopback_test.c",
+        "src/main/loopback.c"
+      ],
+      "sdk_libraries": [
+        "curl",
+        "mbedtls",
+        "mbedx509",
+        "mbedcrypto",
+        "z"
+      ]
+    }
+  ]
+}

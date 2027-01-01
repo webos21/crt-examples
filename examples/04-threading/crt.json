@@ -1,0 +1,35 @@
+{
+  "manifest_format": 1,
+  "package": {
+    "name": "04-threading",
+    "version": "0.1.0"
+  },
+  "sdk": {
+    "profile": "dev",
+    "version": "v0.6.0",
+    "target": "native",
+    "storage": "shared-immutable"
+  },
+  "include_dirs": [
+    "include"
+  ],
+  "targets": [
+    {
+      "name": "threading",
+      "kind": "executable",
+      "sources": [
+        "src/main/main.c",
+        "src/main/worker_sum.c"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "worker-sum-test",
+      "sources": [
+        "src/test/worker_sum_test.c",
+        "src/main/worker_sum.c"
+      ]
+    }
+  ]
+}

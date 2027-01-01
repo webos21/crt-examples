@@ -1,6 +1,6 @@
 # Getting started
 
-Use CRT-CLI 0.7.0 with Dev SDK 0.6.0 for [Hello C](../examples/01-hello-c/README.md) and [Hello C++](../examples/02-hello-cpp/README.md). Use Full SDK 0.6.0 serial 2 for the graphics, media, UI, and Web examples and the [CRT Showcase](../showcase/crt-showcase/README.md).
+Use CRT-CLI 0.7.0 with Dev SDK 0.6.0 for [Hello C](../examples/01-hello-c/README.md), [Hello C++](../examples/02-hello-cpp/README.md), [Filesystem](../examples/03-filesystem/README.md), [Threading](../examples/04-threading/README.md), and [Network](../examples/05-network/README.md). Use Full SDK 0.6.0 serial 2 for the graphics, media, UI, and Web examples and the [CRT Showcase](../showcase/crt-showcase/README.md).
 
 | Quick Start | Repository evidence |
 | --- | --- |

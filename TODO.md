@@ -9,5 +9,4 @@
 - [x] **EX-04 · CRT Showcase.** Integrate graphics, `crtui`, local and HTTP media in a MediaView, and a WebView. Verify the native interaction flow and the released VSIX build, run, and compilation database on macOS/ARM64. [Acceptance results](docs/acceptance/ex-04-showcase.md)
 - [x] **EX-05 · External distribution acceptance.** Add the verification driver and the independent Examples and Showcase CI workflows. Verify Linux/x86_64 public SDK installs, builds, tests, packaging, and offline replay of the relocated apps in a runtime-only environment. [Acceptance results](docs/acceptance/ex-05-distribution.md)
 - [x] **EX-06 · Documentation and community.** Add [OS Quick Starts](docs/getting-started.md), the [contribution guide](CONTRIBUTING.md), [native Showcase screenshots](showcase/crt-showcase/README.md), and [verified compatibility](docs/compatibility.md#verified-coverage) with hosted CI evidence.
-
-Filesystem, threading, and networking have reserved paths and can follow as separate contributions.
+- [x] **Filesystem, threading, and network.** Add independent Dev SDK projects for a binary file round-trip, a mutex-protected worker sum, and libcurl HTTP on loopback. Verify builds and launches on Linux/x86_64 and macOS/ARM64 and include the packages in Examples CI. [Acceptance results](docs/acceptance/dev-core-examples.md)

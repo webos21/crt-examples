@@ -38,6 +38,9 @@ class Project:
 EXAMPLES = (
     Project('examples/01-hello-c', 'Hello from CRT C!', smoke=False),
     Project('examples/02-hello-cpp', 'Hello from CRT C++!', smoke=False),
+    Project('examples/03-filesystem', 'filesystem: bytes, directory listing and cleanup verified', smoke=False),
+    Project('examples/04-threading', 'threading: four workers joined, sum=10000', smoke=False),
+    Project('examples/05-network', 'network: loopback HTTP 200, body and timeout verified', smoke=False),
     Project('examples/06-graphics', 'graphics: raster scene verified'),
     Project('examples/07-media', 'media: 48 fixture frames decoded to EOF'),
     Project('examples/08-ui', 'ui: pointer, keyboard and repaint verified'),

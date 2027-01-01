@@ -6,7 +6,7 @@ Run `verify-examples.py` with Python 3 and Docker. The driver uses two Linux/x86
 python3 scripts/verify-examples.py verify --output /tmp/crt-acceptance
 ```
 
-Use `--suite examples` for the six implemented feature examples or `--suite showcase` for the integrated app. The default suite runs both. The internal `build` and `replay` phases run inside the builder and runtime containers respectively.
+Use `--suite examples` for all nine examples or `--suite showcase` for the integrated app. The default suite runs both. The internal `build` and `replay` phases run inside the builder and runtime containers respectively.
 
 The builder downloads the exact releases in [acceptance-pins.json](acceptance-pins.json), checks the CLI archive and checksum list and each SDK archive, release manifest, and toolchain contract against their detached signatures, and verifies the installed SDKs. It builds every project in a fresh copy, moves the installed SDK store, and repeats the builds with the existing project locks before testing and packaging. [Publisher key and signature format](https://github.com/webos21/crt/blob/main/docs/security/publisher_signing.md)
 

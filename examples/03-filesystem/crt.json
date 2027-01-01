@@ -1,0 +1,35 @@
+{
+  "manifest_format": 1,
+  "package": {
+    "name": "03-filesystem",
+    "version": "0.1.0"
+  },
+  "sdk": {
+    "profile": "dev",
+    "version": "v0.6.0",
+    "target": "native",
+    "storage": "shared-immutable"
+  },
+  "include_dirs": [
+    "include"
+  ],
+  "targets": [
+    {
+      "name": "filesystem",
+      "kind": "executable",
+      "sources": [
+        "src/main/main.c",
+        "src/main/round_trip.c"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "round-trip-test",
+      "sources": [
+        "src/test/round_trip_test.c",
+        "src/main/round_trip.c"
+      ]
+    }
+  ]
+}
