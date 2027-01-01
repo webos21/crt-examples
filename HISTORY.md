@@ -4,6 +4,10 @@ Completed work is recorded by date. The [monthly archive](docs/history/README.md
 
 ## 2027-01-01
 
+### Align documentation ownership and native CI
+
+Added the documentation index and monthly history archive. Examples and Showcase now share a five-host verification matrix and a final CI gate. The gate accepts a verified documentation-only skip, while code changes and manual runs require the full matrix. [Documentation index](docs/README.md) · [CI acceptance](docs/acceptance/native-ci.md)
+
 ### Verify the Windows x64 examples
 
 Fixed the loopback fixture's Winsock send flags and the Graphics and Web link dependencies. The local replay built all nine examples and the Showcase. The Windows record includes the headless and desktop results, the D3D12 adapter comparison, and the Web host termination trace. The same change passed both Linux x86_64 package workflows. [Windows acceptance](docs/acceptance/windows-x64.md)

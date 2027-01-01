@@ -56,3 +56,9 @@ In a diagnostic copy, the app completed the host handshake and polled for three 
 Both Web launches report `Web worker stopped before shutdown`. CDB followed the headless CLI run and its child processes. The child with a PE image size of `0x36000` matched the SDK's `crtweb_host.exe`. It loaded the SDK's private `libcrtweb.dll` and `libc.dll`, then exited with `0x4B110006`, the Windows CRT encoding of `SIGABRT`. The application then exited with status 1. The trace also recorded first-chance access violations in those SDK modules. The release DLL exposes export symbols, which did not resolve the source location that triggered the abort. [CRT signal exit encoding](https://github.com/webos21/crt/blob/9259232b0783b936bc982ab31d8fc36ec3a1a00f/libc/include/private/crt_signal_backend.h)
 
 Windows package relocation and Showcase VSIX coverage were outside this replay.
+
+## Native CI driver follow-up
+
+On the same Windows x64 machine, the native driver replay at `6fdc13d` built, tested, and ran all nine examples and the Showcase with the same signed releases. The isolated run used a short temporary path, set `TMPDIR`, and created a fresh SDK store under an isolated Windows user profile. The Web smoke check verified the bundled page and shut down its worker in 695 ms. The Showcase completed headless composition and shut down its Web worker in 670 ms.
+
+The follow-up exercised headless launches. The earlier native GPU limitation and Web abort remain recorded for their original run conditions. [Native replay procedure](../../scripts/README.md#native-verification) · [Hosted results](native-ci.md)
