@@ -17,3 +17,7 @@ The Windows CI jobs ran headlessly on hosted runners. The [physical Windows x64 
 ## Change classification
 
 Local Git fixtures verified both push and pull request documentation-only diffs, a mixed source and documentation change, a source file moved into `docs/`, missing push history, an empty diff, and manual dispatch. Only the documentation-only push and pull request skipped builds. Local gate checks also verified that a failed, cancelled, or skipped required matrix fails the gate. The hosted manual runs exercised the full-matrix path. [Workflow and gate](../../.github/workflows/README.md)
+
+## Documentation-only push check
+
+Push a documentation-only commit separately from any code or workflow changes. Open the Examples and Showcase runs for that commit and check that `changes` succeeds, `Native` is skipped, and `CI gate` succeeds. The gate log should report `classification=success build=false native=skipped`.
