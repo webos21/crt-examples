@@ -1,37 +1,200 @@
 {
-  "host": "linux-x86_64",
   "publisher_spki_sha256": "59218576956e493476bc36f7385d8e01a03ff9b92946a531b013ad3937d43fa2",
-  "cli": {
-    "tag": "v0.7.0+linux.x64",
-    "version": "0.7.0",
-    "archive": "crt-cli-0.7.0-linux-x86_64.tar.xz",
-    "archive_sha256": "1eca8a5859b4f0839a27618d8ede07bb40db41fbeaa3e9bebeb0d27afeae736f",
-    "checksums": "SHA256SUMS-linux-x86_64"
-  },
-  "sdk": {
-    "dev": {
-      "tag": "v0.6.0+linux.x64",
-      "version": "v0.6.0",
-      "stage": "02-cxx",
-      "archive": "crt-v0.6.0-linux-x86_64-dev.tar.xz",
-      "archive_sha256": "7f9fe53e67b3c390a00b8fd08df932b9de2b4d279f3bc724622c1e686a714fea",
-      "manifest": "release-manifest-dev-linux-x86_64.json",
-      "manifest_sha256": "f3f314fbbccacb8cc0d43d163c776bbe07ed7bb8e56bd98bad747d852c97cab0",
-      "contract": "crt-v0.6.0-linux-x86_64-dev-toolchain.json",
-      "contract_sha256": "1c9c92233979ebebf0a6d8ef4bc9b604c7f07a1da00e7dc21150782c1cfeae3a",
-      "content_sha256": "7c6ee50d6d2ea9005830d4a45a1311ed6230ee2e46b93f893479e40088ab3ad3"
+  "hosts": {
+    "linux-x64": {
+      "target": {
+        "os": "linux",
+        "arch": "x86_64"
+      },
+      "cli": {
+        "tag": "v0.7.0+linux.x64",
+        "version": "0.7.0",
+        "archive": "crt-cli-0.7.0-linux-x86_64.tar.xz",
+        "archive_sha256": "1eca8a5859b4f0839a27618d8ede07bb40db41fbeaa3e9bebeb0d27afeae736f",
+        "checksums": "SHA256SUMS-linux-x86_64"
+      },
+      "sdk": {
+        "dev": {
+          "tag": "v0.6.0+linux.x64",
+          "version": "v0.6.0",
+          "stage": "02-cxx",
+          "archive": "crt-v0.6.0-linux-x86_64-dev.tar.xz",
+          "archive_sha256": "7f9fe53e67b3c390a00b8fd08df932b9de2b4d279f3bc724622c1e686a714fea",
+          "manifest": "release-manifest-dev-linux-x86_64.json",
+          "manifest_sha256": "f3f314fbbccacb8cc0d43d163c776bbe07ed7bb8e56bd98bad747d852c97cab0",
+          "contract": "crt-v0.6.0-linux-x86_64-dev-toolchain.json",
+          "contract_sha256": "1c9c92233979ebebf0a6d8ef4bc9b604c7f07a1da00e7dc21150782c1cfeae3a",
+          "content_sha256": "7c6ee50d6d2ea9005830d4a45a1311ed6230ee2e46b93f893479e40088ab3ad3"
+        },
+        "full": {
+          "tag": "v0.6.0+full.linux.x64.2",
+          "version": "v0.6.0",
+          "stage": "06-web",
+          "archive": "crt-v0.6.0-linux-x86_64-06-web.tar.xz",
+          "archive_sha256": "9584ffd318b17b26730ff63bdd42f967b087ec2890280bbfeaa884e0811ac042",
+          "manifest": "release-manifest-linux-x86_64.json",
+          "manifest_sha256": "985f85cc7d5cfb4e383661dd644a15f33176c2dbf9cb597d4d0cfd829dca3b63",
+          "contract": "crt-v0.6.0-linux-x86_64-06-web-toolchain.json",
+          "contract_sha256": "1e166f635d4ddfead7f3893121323fcff941425fd09595dd19bcf94f9fadbbb4",
+          "content_sha256": "5e6b230d7347e1dfe8a8bf82cc085338baa1ac4e13be67fa4acf929cfcb4a304"
+        }
+      }
     },
-    "full": {
-      "tag": "v0.6.0+full.linux.x64.2",
-      "version": "v0.6.0",
-      "stage": "06-web",
-      "archive": "crt-v0.6.0-linux-x86_64-06-web.tar.xz",
-      "archive_sha256": "9584ffd318b17b26730ff63bdd42f967b087ec2890280bbfeaa884e0811ac042",
-      "manifest": "release-manifest-linux-x86_64.json",
-      "manifest_sha256": "985f85cc7d5cfb4e383661dd644a15f33176c2dbf9cb597d4d0cfd829dca3b63",
-      "contract": "crt-v0.6.0-linux-x86_64-06-web-toolchain.json",
-      "contract_sha256": "1e166f635d4ddfead7f3893121323fcff941425fd09595dd19bcf94f9fadbbb4",
-      "content_sha256": "5e6b230d7347e1dfe8a8bf82cc085338baa1ac4e13be67fa4acf929cfcb4a304"
+    "linux-arm64": {
+      "target": {
+        "os": "linux",
+        "arch": "aarch64"
+      },
+      "cli": {
+        "tag": "v0.7.0+linux.arm64",
+        "version": "0.7.0",
+        "archive": "crt-cli-0.7.0-linux-aarch64.tar.xz",
+        "archive_sha256": "d53f2c341ed52813a498143c0addab403685a61ab1139172aef8048ac534449a",
+        "checksums": "SHA256SUMS-linux-aarch64"
+      },
+      "sdk": {
+        "dev": {
+          "tag": "v0.6.0+linux.arm64",
+          "version": "v0.6.0",
+          "stage": "02-cxx",
+          "archive": "crt-v0.6.0-linux-aarch64-dev.tar.xz",
+          "archive_sha256": "96807af594c0421998f6801e161e81021bb822dd66ab5580ff7bc54c7fb8786e",
+          "manifest": "release-manifest-dev-linux-aarch64.json",
+          "manifest_sha256": "c95766dafa4ecb45b71a45c449c22fb28bf3a7f3dc0d934aaebfc855cabf483d",
+          "contract": "crt-v0.6.0-linux-aarch64-dev-toolchain.json",
+          "contract_sha256": "5572454e98d7d51bb8d9694add615985bf98d4c9a9ab47d9c7728d8cc1f284a9",
+          "content_sha256": "eaa0f9a61d8fe542aac80f8b42cf660d47631c74b930b067b5e5b422272498a0"
+        },
+        "full": {
+          "tag": "v0.6.0+full.linux.arm64.2",
+          "version": "v0.6.0",
+          "stage": "06-web",
+          "archive": "crt-v0.6.0-linux-aarch64-06-web.tar.xz",
+          "archive_sha256": "23005262e479f660758b09407da91e611cb8f0ce07be97369ce36fa3d9c469f4",
+          "manifest": "release-manifest-linux-aarch64.json",
+          "manifest_sha256": "70bfd2ebc21c122106bde1b6a2caf374b380d39a2205d54e37c83335309b1df9",
+          "contract": "crt-v0.6.0-linux-aarch64-06-web-toolchain.json",
+          "contract_sha256": "6ed0f6d47da29426d790ade8f1bbbaeec2c9426f5fe649b2b7725a0d903a794e",
+          "content_sha256": "374aa498f52d29cc30f0fae70a34a88e36cfec08e38f976ab1bb00f530b0e525"
+        }
+      }
+    },
+    "macos-arm64": {
+      "target": {
+        "os": "macos",
+        "arch": "aarch64"
+      },
+      "cli": {
+        "tag": "v0.7.0+macos.arm64",
+        "version": "0.7.0",
+        "archive": "crt-cli-0.7.0-macos-aarch64.tar.xz",
+        "archive_sha256": "1e0b5a68aa02c51ea191c1b372a0c45f90918597b62eb01443ed3eadd253f687",
+        "checksums": "SHA256SUMS-macos-aarch64"
+      },
+      "sdk": {
+        "dev": {
+          "tag": "v0.6.0+macos.arm64",
+          "version": "v0.6.0",
+          "stage": "02-cxx",
+          "archive": "crt-v0.6.0-macos-aarch64-dev.tar.xz",
+          "archive_sha256": "d3b0035573662978ba679a3f9245377201245b7982144b50a698997ee63c8dc4",
+          "manifest": "release-manifest-dev-macos-aarch64.json",
+          "manifest_sha256": "ceee657d83e2fe8ea1ce1dea0b0aa5c80d3ce69d7a45c04f92b8e6be0720268a",
+          "contract": "crt-v0.6.0-macos-aarch64-dev-toolchain.json",
+          "contract_sha256": "4996fc762dd58ab8877dd8d74394f49d8dba02188567f5c77ccf82b7eccb361e",
+          "content_sha256": "0a60afc9e65b0ab7e1d953ebfb247b7e4eccf435ea23b6f1b5eeaea89dd7ff32"
+        },
+        "full": {
+          "tag": "v0.6.0+full.macos.arm64.2",
+          "version": "v0.6.0",
+          "stage": "06-web",
+          "archive": "crt-v0.6.0-macos-aarch64-06-web.tar.xz",
+          "archive_sha256": "bbfaab2c95f48e887f2a24d464ab94e07e1d8d4b0ffee65994ca4f38c1d3c876",
+          "manifest": "release-manifest-macos-aarch64.json",
+          "manifest_sha256": "dc3369b8ae966898a3c24274ff0f334821f2afc1bbba4232f79125f4a9334b79",
+          "contract": "crt-v0.6.0-macos-aarch64-06-web-toolchain.json",
+          "contract_sha256": "319823582ab4c076862b4b71dc8409a569b80679ea782610db783ce6cc5dd18b",
+          "content_sha256": "11157cc67de510f7e353d196d9cd6ca0a77938f60819ef5ce74c37f0d411f12b"
+        }
+      }
+    },
+    "win-x64": {
+      "target": {
+        "os": "windows",
+        "arch": "x86_64"
+      },
+      "cli": {
+        "tag": "v0.7.0+windows.x64",
+        "version": "0.7.0",
+        "archive": "crt-cli-0.7.0-windows-x86_64.tar.xz",
+        "archive_sha256": "04672dceba2840a089787b0f9040017cb12a84e0a201e84665b4dd99191fa404",
+        "checksums": "SHA256SUMS-windows-x86_64"
+      },
+      "sdk": {
+        "dev": {
+          "tag": "v0.6.0+windows.x64.2",
+          "version": "v0.6.0",
+          "stage": "02-cxx",
+          "archive": "crt-v0.6.0-windows-x86_64-dev.zip",
+          "archive_sha256": "007f8eff6173b48dd211ef9580a7d79503c887d8047ac4507d26bf2f6723ec6c",
+          "manifest": "release-manifest-dev-windows-x86_64.json",
+          "manifest_sha256": "4b5d33b217795f0a4f9aa8e806680d3247242dabb4b2b82b1677e0b4549c8988",
+          "contract": "crt-v0.6.0-windows-x86_64-dev-toolchain.json",
+          "contract_sha256": "ea6d978c6f9496d17fcda746a1729caf372879399c5befa3b88fb794ae6565ac",
+          "content_sha256": "0f6e1a9c8fc4ebd256aaa2db30fe3840b4acb32e404bc265dbb2a80215035bf0"
+        },
+        "full": {
+          "tag": "v0.6.0+full.windows.x64.2",
+          "version": "v0.6.0",
+          "stage": "06-web",
+          "archive": "crt-v0.6.0-windows-x86_64-06-web.zip",
+          "archive_sha256": "01c92493f09ae11f9c75eec8246eb447f3c490ecbdd049e67b7049401bd20f26",
+          "manifest": "release-manifest-windows-x86_64.json",
+          "manifest_sha256": "de3d473a89b68836ce03807286976cb98cbbdff3b50ca91594265fab9abf9df3",
+          "contract": "crt-v0.6.0-windows-x86_64-06-web-toolchain.json",
+          "contract_sha256": "bce04b2f57ff81b5719c50478626323c2b08dc33b4aaa62b772f4e96d048a3e2",
+          "content_sha256": "fac090110384b405c493f84b53d68e55220eaa5565c9c862df6d9c6444f052eb"
+        }
+      }
+    },
+    "win-arm64": {
+      "target": {
+        "os": "windows",
+        "arch": "aarch64"
+      },
+      "cli": {
+        "tag": "v0.7.0+windows.arm64",
+        "version": "0.7.0",
+        "archive": "crt-cli-0.7.0-windows-aarch64.tar.xz",
+        "archive_sha256": "17f8078a30a9e73ec4e60011389c5f6f03b387ec3b82f65d1b64d2e4ffcb5062",
+        "checksums": "SHA256SUMS-windows-aarch64"
+      },
+      "sdk": {
+        "dev": {
+          "tag": "v0.6.0+windows.arm64.2",
+          "version": "v0.6.0",
+          "stage": "02-cxx",
+          "archive": "crt-v0.6.0-windows-aarch64-dev.zip",
+          "archive_sha256": "235fce0d2290d17753693e6c3a998e5a2fb5185816d86e2b216a2ccc703e9bec",
+          "manifest": "release-manifest-dev-windows-aarch64.json",
+          "manifest_sha256": "2830e2caef8741519324e9ebd6e4200cb749797c77ee23c0f0713efe09a6c854",
+          "contract": "crt-v0.6.0-windows-aarch64-dev-toolchain.json",
+          "contract_sha256": "313e6f2cd417092fcfa05544208a675a83b42c26bce11823104ee77a41b8ea20",
+          "content_sha256": "777b0f1cbfb8f8a7fff2ae028c3b8d89b9669ddbbf7722c7a9ee51f3161aa352"
+        },
+        "full": {
+          "tag": "v0.6.0+full.windows.arm64.2",
+          "version": "v0.6.0",
+          "stage": "06-web",
+          "archive": "crt-v0.6.0-windows-aarch64-06-web.zip",
+          "archive_sha256": "0a903ae70750a5e9977ceb511fe0c39aab6b7f075b52ecdf768eff3134400234",
+          "manifest": "release-manifest-windows-aarch64.json",
+          "manifest_sha256": "13d1facae1fb03e557a0a0687aed9dee22b367ed5c7eade85aa22a3cb46b759b",
+          "contract": "crt-v0.6.0-windows-aarch64-06-web-toolchain.json",
+          "contract_sha256": "edce3230565ee8433c63bfeb6772640488d9ecc18c04afa6c6dbf910866694a1",
+          "content_sha256": "c24a61d0069c213bab5bd5f45baf9e7991fa8f645267b1009325554e0e53933a"
+        }
+      }
     }
   }
 }

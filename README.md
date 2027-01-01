@@ -2,7 +2,7 @@
 
 `crt-examples` is an independent consumer of the public CRT SDK. The examples, Showcase, and acceptance tests exercise the SDK as an external developer receives it. Every example uses public headers, libraries, and released tools from a checkout of this repository alone.
 
-Build Hello C and Hello C++ with the public Development SDK, or open the Graphics, Media, UI, and Web examples with the Full SDK. The [CRT Showcase](showcase/crt-showcase/README.md) combines the Full SDK features in a single native window. See [STATUS](STATUS.md) for current coverage and [TODO](TODO.md) for implementation order.
+Build Hello C and Hello C++ with the public Development SDK, or open the Graphics, Media, UI, and Web examples with the Full SDK. The [CRT Showcase](showcase/crt-showcase/README.md) combines the Full SDK features in a single native window. Start with the [documentation index](docs/README.md).
 
 ## Repositories
 
@@ -38,6 +38,5 @@ Each implemented project builds from its own directory and carries its own `crt.
 - [Acceptance](docs/acceptance/README.md) defines how to verify independent build, launch, and package relocation.
 - [Linux distribution replay](tests/distribution/README.md) describes how to build an application archive and verify it in a runtime-only container.
 - [Tests](tests/README.md), [scripts](scripts/README.md), and [workflows](.github/workflows/README.md) describe the local and CI acceptance checks.
-- [History](HISTORY.md) records completed work.
 
 Project code and documentation are licensed under [Apache-2.0](LICENSE), unless otherwise noted. SDK components and third-party assets retain their own license and notice requirements.

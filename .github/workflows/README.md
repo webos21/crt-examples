@@ -1,10 +1,15 @@
 # CI workflows
 
-| Workflow | Coverage |
-| --- | --- |
-| [`examples-ci.yml`](examples-ci.yml) | Verify and install the public Linux/x86_64 Dev and Full SDKs, then build, test, package, and replay all nine examples. |
-| [`showcase-ci.yml`](showcase-ci.yml) | Verify and install the public Linux/x86_64 Full SDK, then build, test, package, and replay the Showcase and its Web workers. |
+[Examples CI](examples-ci.yml) verifies all nine independent examples. [Showcase CI](showcase-ci.yml) verifies the integrated app. Both call the same [replay workflow](verify-suite.yml) with their suite and use the [local verification driver](../../scripts/README.md).
 
-Both workflows run on pushes to `main`, pull requests, and manual dispatch. They use the same [verification driver](../../scripts/README.md) as local replays and upload the per-app archives, checksums, and acceptance logs. They run the stable release pins with a runtime-only, offline relocation check. [Acceptance criteria](../../docs/acceptance/README.md)
+| Native host | Runner | Coverage |
+| --- | --- | --- |
+| Linux x86_64 | `ubuntu-24.04` | Build, test and smoke run, then offline replay of relocated packages |
+| Linux ARM64 | `ubuntu-26.04-arm` | Build, test, and smoke run |
+| macOS ARM64 | `macos-15` | Build, test, and smoke run |
+| Windows x64 | `windows-2022` | Build, test, and smoke run |
+| Windows ARM64 | `windows-11-arm` | Build, test, and smoke run |
 
-Both hosted workflows passed at `2fddd85`, including the package replay and artifact upload steps for the original six examples and Showcase. [Hosted runs and artifacts](../../docs/acceptance/ex-05-distribution.md#github-actions) · [Expanded Examples suite replay](../../docs/acceptance/dev-core-examples.md)
+The workflows start on pushes to `main`, pull requests, and manual dispatch. Markdown files and files under `docs/` count as documentation. A proven documentation-only diff skips the native matrix and both suite gates report success. A manual dispatch, an unavailable diff, or any other changed path runs the matrix. Source-to-docs renames count both paths. Each suite's CI gate requires the full matrix to succeed when a build is required.
+
+The Linux x86_64 jobs upload package archives, SHA-256 files, and relocation logs. The other jobs upload SDK selections, tests, and smoke results for their native host. The hosted smoke paths run without a desktop session. [Acceptance criteria](../../docs/acceptance/README.md) · [Verified coverage](../../docs/compatibility.md)

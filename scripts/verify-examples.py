@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and replay the released CRT SDK examples on Linux/x86_64."""
+"""Verify released CRT SDK examples on native hosts and in Linux/x64 packages."""
 
 import argparse
 from dataclasses import dataclass
@@ -49,7 +49,15 @@ EXAMPLES = (
 SHOWCASE = (Project('showcase/crt-showcase', 'showcase: graphics, MediaView and WebView composed, source=file', web=True),)
 SUITES = {'examples': EXAMPLES, 'showcase': SHOWCASE, 'all': EXAMPLES + SHOWCASE}
 WORKERS = {'crtweb_host', 'WebProcess', 'NetworkProcess'}
-MACHINE = {'os': 'linux', 'arch': 'x86_64'}
+HOSTS = {
+    ('Linux', 'x86_64'): 'linux-x64',
+    ('Linux', 'aarch64'): 'linux-arm64',
+    ('Darwin', 'aarch64'): 'macos-arm64',
+    ('Windows', 'x86_64'): 'win-x64',
+    ('Windows', 'aarch64'): 'win-arm64',
+}
+ARCHITECTURES = {'amd64': 'x86_64', 'arm64': 'aarch64'}
+SCRIPTS = Path(__file__).resolve().parent
 
 
 class VerificationError(Exception):
@@ -117,18 +125,18 @@ def install_cli(pin, work, cache, key):
     require(sums.read_text().split() == [pin['archive_sha256'], archive.name], 'CLI checksum record mismatch')
     with tarfile.open(archive) as bundle:
         bundle.extractall(work, filter='data')
-    binary = work / 'crt-cli/crt-cli'
+    binary = work / 'crt-cli' / ('crt-cli.exe' if os.name == 'nt' else 'crt-cli')
     require(command(binary, '--version').stdout.strip() == f"crt-cli {pin['version']}", 'CLI version mismatch')
     return binary
 
 
-def install_sdk(binary, profile, pin, work, cache, key, publisher_sha):
+def install_sdk(binary, profile, pin, target, work, cache, key, publisher_sha):
     directory = work / profile
     directory.mkdir()
     files = {role: signed_asset('crt', pin['tag'], pin[role], directory, cache, key, pin[f'{role}_sha256'])
              for role in ('manifest', 'contract', 'archive')}
     manifest = json.loads(files['manifest'].read_text())
-    require((manifest['profile'], manifest['version'], manifest['target']) == (profile, pin['version'], MACHINE),
+    require((manifest['profile'], manifest['version'], manifest['target']) == (profile, pin['version'], target),
             f'{profile} SDK manifest describes a different release')
     assets = {entry['name']: entry for entry in manifest['assets']}
     for role in ('archive', 'contract'):
@@ -159,6 +167,43 @@ def copy_item(source, dest):
         shutil.copytree(source, dest, symlinks=True)
     else:
         shutil.copy2(source, dest)
+
+
+def load_pins(host):
+    pins = json.loads((SCRIPTS / 'acceptance-pins.json').read_text(encoding='utf-8'))
+    key = SCRIPTS / 'crt-release-publisher.pub'
+    der = subprocess.check_output(['openssl', 'pkey', '-pubin', '-in', key, '-outform', 'DER'])
+    publisher_sha = pins['publisher_spki_sha256']
+    require(hashlib.sha256(der).hexdigest() == publisher_sha, 'Publisher key fingerprint mismatch')
+    return pins['hosts'][host], key, publisher_sha
+
+
+def prepare_project(project, local):
+    source = SCRIPTS.parent / project.path
+    for name in ('crt.json', 'crt.lock', 'include', 'src', 'assets'):
+        if (source / name).exists():
+            copy_item(source / name, local / name)
+    require(json.loads((local / 'crt.lock').read_text())['state'] == 'unresolved',
+            f'{project.name}: expected an unbound project lock')
+    return json.loads((local / 'crt.json').read_text())
+
+
+def verify_test_outcomes(project, manifest, outcomes):
+    require({test['name'] for test in outcomes} == {test['name'] for test in manifest['tests']} and
+            all(test['exit_code'] == 0 and not test['timed_out'] for test in outcomes),
+            f'{project.name}: test outcomes did not pass')
+
+
+def smoke_project(cli, project, local, pin, target):
+    run_args = ['--', *project.arguments] if project.arguments else []
+    run, output = cli_json(cli, 'run', '--project', local, *run_args)
+    require(run['outcomes'][0]['exit_code'] == 0 and not run['outcomes'][0]['timed_out'] and project.marker in output,
+            f'{project.name}: unexpected SDK-store smoke output: {output}')
+    selected = run['selection']
+    require((selected['target'], selected['sdk_content_sha256'], selected['contract_sha256']) ==
+            (target, pin['content_sha256'], pin['contract_sha256']), f'{project.name}: build used different SDK inputs')
+    print(output.strip(), flush=True)
+    return output.strip()
 
 
 def complete_web_links(sdk, bundle):
@@ -247,14 +292,9 @@ def stage_package(project, local, app, sdk, contract, pin, cli_pin, staging, out
 
 def build_projects(suite, output, cache):
     output.mkdir(parents=True, exist_ok=True)
-    scripts = Path('/checkout/scripts')
-    pins = json.loads((scripts / 'acceptance-pins.json').read_text())
-    require(pins['host'] == f'{platform.system().lower()}-{platform.machine()}', 'Unexpected builder host')
-    key = scripts / 'crt-release-publisher.pub'
-    key_der = subprocess.check_output(['openssl', 'pkey', '-pubin', '-in', key, '-outform', 'DER'])
-    publisher_sha = pins['publisher_spki_sha256']
-    require(hashlib.sha256(key_der).hexdigest() == publisher_sha, 'Publisher key fingerprint mismatch')
-    result = {'host': pins['host'], 'suite': suite, 'cli': pins['cli']['tag'],
+    require((platform.system(), platform.machine()) == ('Linux', 'x86_64'), 'Unexpected package builder host')
+    pins, key, publisher_sha = load_pins('linux-x64')
+    result = {'host': 'linux-x86_64', 'suite': suite, 'cli': pins['cli']['tag'],
               'os_release': platform.freedesktop_os_release()['PRETTY_NAME'],
               'compiler': command('clang', '--version').stdout.splitlines()[0],
               'packages': {}, 'projects': {}}
@@ -267,18 +307,13 @@ def build_projects(suite, output, cache):
         sdks = {}
         projects = []
         for project in SUITES[suite]:
-            source = Path('/checkout') / project.path
             local = work / 'projects' / project.name
-            for name in ('crt.json', 'crt.lock', 'include', 'src', 'assets'):
-                if (source / name).exists():
-                    copy_item(source / name, local / name)
-            require(json.loads((local / 'crt.lock').read_text())['state'] == 'unresolved',
-                    f'{project.name}: expected an unbound project lock')
-            manifest = json.loads((local / 'crt.json').read_text())
+            manifest = prepare_project(project, local)
             profile = manifest['sdk']['profile']
             pin = pins['sdk'][profile]
             if profile not in sdks:
-                sdks[profile] = install_sdk(cli, profile, pin, work, cache / profile if cache else None, key, publisher_sha)
+                sdks[profile] = install_sdk(cli, profile, pin, pins['target'], work,
+                                            cache / profile if cache else None, key, publisher_sha)
             target = next(item for item in manifest['targets'] if item.get('kind', 'executable') == 'executable')
             require(target.get('runtime_linkage', 'static') == 'static', 'Packaging expects a static app target')
             print(f'Building {project.name} with the freshly installed SDK', flush=True)
@@ -305,25 +340,102 @@ def build_projects(suite, output, cache):
             built, _ = cli_json(cli, 'build', '--project', local)
             report, _ = cli_json(cli, 'test', '--project', local)
             outcomes = report['outcomes']
-            require({test['name'] for test in outcomes} == {test['name'] for test in manifest['tests']} and
-                    all(test['exit_code'] == 0 and not test['timed_out'] for test in outcomes),
-                    f'{project.name}: test outcomes did not pass')
-            run_args = ['--', *project.arguments] if project.arguments else []
-            run, app_output = cli_json(cli, 'run', '--project', local, *run_args)
-            require(run['outcomes'][0]['exit_code'] == 0 and project.marker in app_output,
-                    f'{project.name}: unexpected SDK-store smoke output: {app_output}')
-            print(app_output.strip(), flush=True)
-            selected = run['selection']
-            require(selected['sdk_content_sha256'] == pin['content_sha256'] and
-                    selected['contract_sha256'] == pin['contract_sha256'], f'{project.name}: build used different SDK inputs')
+            verify_test_outcomes(project, manifest, outcomes)
+            app_output = smoke_project(cli, project, local, pin, pins['target'])
             require((local / 'crt.lock').read_bytes() == lock, f'{project.name}: SDK relocation changed its project lock')
             app = Path(built['executable'])
             require(app == local / 'out/native' / target['name'], f'{project.name}: unexpected application path')
             result['projects'][project.name] = {'sdk': pin['tag'], 'lock': json.loads(lock),
-                                                'tests': outcomes, 'smoke_output': app_output.strip()}
+                                                'tests': outcomes, 'smoke_output': app_output}
             result['packages'][project.name] = stage_package(project, local, app, sdk, policy, pin,
                                                               pins['cli'], work / 'staging', output)
         write_json(output / 'build-results.json', result)
+
+
+def native_tools(host, llvm_bin):
+    roles = ('--cc', '--cxx', '--linker', '--ar')
+    if host == 'macos-arm64':
+        sdk = command('xcrun', '--sdk', 'macosx', '--show-sdk-path').stdout.strip()
+        paths = [command('xcrun', '--find', name).stdout.strip() for name in ('clang', 'clang++', 'ld', 'ar')]
+        args = ['--os-sdk', sdk]
+    else:
+        require(llvm_bin is not None, 'Use --llvm-bin to select the LLVM installation on Linux and Windows')
+        names = ('clang', 'clang++', 'ld.lld', 'llvm-ar')
+        if host.startswith('win-'):
+            arch = 'x64' if host == 'win-x64' else 'arm64'
+            kits = Path(os.environ.get('ProgramFiles(x86)', 'C:/Program Files (x86)')) / 'Windows Kits/10/Lib'
+            libraries = sorted(kits.glob(f'*/um/{arch}/kernel32.lib'),
+                               key=lambda path: tuple(map(int, path.parents[2].name.split('.'))))
+            require(libraries, f'Missing Windows {arch} SDK import libraries')
+            args = ['--os-sdk', libraries[-1].parent]
+            names = [name + '.exe' for name in names]
+        else:
+            args = []
+        paths = [llvm_bin.resolve() / name for name in names]
+    require(all(Path(path).is_file() for path in paths), f'Missing native tool: {paths}')
+    for flag, path in zip(roles, paths):
+        args.extend((flag, path))
+    return args, command(paths[0], '--version').stdout.splitlines()[0]
+
+
+def verify_native(suite, output, cache, host, llvm_bin):
+    machine = platform.machine().lower()
+    actual = HOSTS.get((platform.system(), ARCHITECTURES.get(machine, machine)))
+    require(actual == host, f'Expected native host {host}, found {platform.system()}/{machine}')
+    output.mkdir(parents=True, exist_ok=True)
+    require(not any(output.iterdir()), f'Output directory must be empty: {output}')
+    pins, key, publisher_sha = load_pins(host)
+    tool_args, compiler = native_tools(host, llvm_bin)
+    result = {'host': host, 'os_release': platform.platform(), 'compiler': compiler,
+              'tools': list(map(str, tool_args)), 'suite': suite, 'cli': pins['cli']['tag'], 'projects': {}}
+    failures = []
+    with tempfile.TemporaryDirectory(prefix='crt-', dir=output.parent) as scratch:
+        work = Path(scratch)
+        home = work / 'home'
+        home.mkdir()
+        os.environ['USERPROFILE' if os.name == 'nt' else 'HOME'] = str(home)
+        # CLI 0.7.0 forwards TMPDIR. Its Windows app environment omits TEMP and TMP.
+        os.environ.update(TMPDIR=str(work), TEMP=str(work), TMP=str(work))
+        cli = install_cli(pins['cli'], work, cache / 'cli' if cache else None, key)
+        initial, _ = cli_json(cli, 'sdk', 'list')
+        require(not initial['sdks'] and Path(initial['store']).resolve().is_relative_to(home),
+                'The native SDK store must be empty and under the isolated home')
+        installed = set()
+        for project in SUITES[suite]:
+            local = work / 'projects' / project.name
+            manifest = prepare_project(project, local)
+            profile = manifest['sdk']['profile']
+            pin = pins['sdk'][profile]
+            if profile not in installed:
+                install_sdk(cli, profile, pin, pins['target'], work, cache / profile if cache else None,
+                            key, publisher_sha)
+                installed.add(profile)
+            record = {'sdk': pin['tag']}
+            result['projects'][project.name] = record
+            print(f'Building {project.name} on {host}', flush=True)
+            try:
+                cli_json(cli, 'build', '--project', local, '--sdk', pin['content_sha256'], *tool_args)
+                record['lock'] = json.loads((local / 'crt.lock').read_text())
+            except (VerificationError, ValueError, subprocess.SubprocessError) as error:
+                record['build_error'] = str(error)
+                failures.append(f'{project.name} build')
+                print(error, file=sys.stderr, flush=True)
+                continue
+            for mode in ('test', 'smoke'):
+                try:
+                    if mode == 'test':
+                        report, _ = cli_json(cli, 'test', '--project', local)
+                        verify_test_outcomes(project, manifest, report['outcomes'])
+                        record['tests'] = report['outcomes']
+                    else:
+                        record['smoke_output'] = smoke_project(cli, project, local, pin, pins['target'])
+                except (VerificationError, ValueError, subprocess.SubprocessError) as error:
+                    record[f'{mode}_error'] = str(error)
+                    failures.append(f'{project.name} {mode}')
+                    print(error, file=sys.stderr, flush=True)
+            write_json(output / 'native-results.json', result)
+        write_json(output / 'native-results.json', result)
+    require(not failures, f'Native verification failed: {", ".join(failures)}')
 
 
 def bundle_workers(bundle):
@@ -436,16 +548,21 @@ def verify(suite, output, cache):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('verify', 'build', 'replay'))
+    parser.add_argument('phase', choices=('verify', 'native', 'build', 'replay'))
     parser.add_argument('--suite', choices=SUITES, default='all')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--release-cache', type=Path, help='Pre-downloaded signed assets under cli/, dev/ and full/')
+    parser.add_argument('--host', choices=HOSTS.values(), help='Required native host for the native phase')
+    parser.add_argument('--llvm-bin', type=Path, help='Directory with the native LLVM tools on Linux and Windows')
     args = parser.parse_args()
     output = args.output.resolve()
     cache = args.release_cache.resolve() if args.release_cache else None
     try:
         if args.phase == 'verify':
             verify(args.suite, output, cache)
+        elif args.phase == 'native':
+            require(args.host is not None, 'Use --host for native verification')
+            verify_native(args.suite, output, cache, args.host, args.llvm_bin)
         elif args.phase == 'build':
             build_projects(args.suite, output, cache)
         else:

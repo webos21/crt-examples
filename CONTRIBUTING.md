@@ -17,7 +17,7 @@ python3 scripts/verify-examples.py verify --suite showcase --output /tmp/crt-sho
 git diff --check
 ```
 
-The pull request workflows run the same driver. Their artifacts contain app archives, SHA-256 files, build and test results, and the relocation log. [CI workflows](.github/workflows/README.md)
+The pull request workflows run the same driver across the five native host pairs. Linux x86_64 uploads app archives, checksums, and a relocation log. The other hosts upload native verification results. Documentation-only changes skip the native build jobs. [CI workflows](.github/workflows/README.md)
 
 ## Report an issue or host result
 

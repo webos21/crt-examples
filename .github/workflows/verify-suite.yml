@@ -1,0 +1,148 @@
+name: Verify SDK suite
+
+on:
+  workflow_call:
+    inputs:
+      suite:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.scope.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Classify changed files
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_HEAD: ${{ github.sha }}
+        run: python3 scripts/ci-change-scope.py
+
+  native:
+    name: Native (${{ matrix.host }})
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: linux-x64
+            runner: ubuntu-24.04
+          - host: linux-arm64
+            runner: ubuntu-26.04-arm
+            llvm: /usr/lib/llvm-21/bin
+          - host: macos-arm64
+            runner: macos-15
+          - host: win-x64
+            runner: windows-2022
+            llvm: C:/Program Files/LLVM/bin
+          - host: win-arm64
+            runner: windows-11-arm
+            llvm: C:/Program Files/LLVM/bin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.host == 'win-arm64' && 'arm64' || '' }}
+      - name: Install Linux LLVM and Full SDK dependencies
+        if: matrix.host == 'linux-arm64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-21 lld-21 llvm-21 libwayland-dev libvulkan-dev libva-dev libdrm-dev
+      - name: Select OpenSSL on macOS
+        if: matrix.host == 'macos-arm64'
+        run: |
+          brew list --versions openssl@3 || brew install openssl@3
+          echo "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
+      - name: Install LLVM 22.1.8 on Windows x64
+        if: matrix.host == 'win-x64'
+        shell: pwsh
+        run: |
+          choco install llvm --version 22.1.8 --allow-downgrade -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install native LLVM 22.1.8 on Windows ARM64
+        if: matrix.host == 'win-arm64'
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'LLVM-22.1.8-woa64.exe'
+          Invoke-WebRequest 'https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-woa64.exe' -OutFile $installer
+          $expected = '76f44ef1ba6eeb5a65904e9500f042f588fade49952778ce48f0374daa934396'
+          if ((Get-FileHash $installer).Hash -ne $expected) { throw 'LLVM installer digest mismatch' }
+          $process = Start-Process -FilePath $installer -ArgumentList '/S', '/D=C:\Program Files\LLVM' -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "LLVM installer exit code $($process.ExitCode)" }
+          $version = & 'C:\Program Files\LLVM\bin\clang.exe' --version | Out-String
+          if ($version -notmatch 'clang version 22\.1\.8' -or $version -notmatch 'Target: aarch64-pc-windows-msvc') {
+            throw 'Native ARM64 LLVM 22.1.8 is required'
+          }
+      - name: Select OpenSSL on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $gitBin = Split-Path (Get-Command git.exe).Source
+          $gitRoot = Split-Path $gitBin
+          $opensslBin = Join-Path $gitRoot 'usr/bin'
+          if (!(Test-Path (Join-Path $opensslBin 'openssl.exe'))) { throw 'Git for Windows OpenSSL was not found' }
+          $opensslBin >> $env:GITHUB_PATH
+      - name: Verify SDK, build, test, and run
+        shell: bash
+        env:
+          HOST_NAME: ${{ matrix.host }}
+          LLVM_BIN: ${{ matrix.llvm }}
+          SUITE: ${{ inputs.suite }}
+          PYTHONUTF8: '1'
+        run: |
+          args=(--suite "$SUITE" --output "$RUNNER_TEMP/crt-acceptance")
+          if [ "$HOST_NAME" = linux-x64 ]; then
+            python -u scripts/verify-examples.py verify "${args[@]}"
+          else
+            if [ -n "$LLVM_BIN" ]; then args+=(--llvm-bin "$LLVM_BIN"); fi
+            python -u scripts/verify-examples.py native --host "$HOST_NAME" "${args[@]}"
+          fi
+      - name: Upload acceptance evidence
+        if: '!cancelled()'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: crt-${{ inputs.suite }}-${{ matrix.host == 'linux-x64' && 'linux-x86_64' || matrix.host }}
+          path: ${{ runner.temp }}/crt-acceptance/
+          if-no-files-found: ignore
+          compression-level: 0
+
+  gate:
+    name: CI gate
+    needs: [changes, native]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require native success or a documentation skip
+        shell: bash
+        env:
+          SCOPE: ${{ needs.changes.result }}
+          BUILD: ${{ needs.changes.outputs.build }}
+          NATIVE: ${{ needs.native.result }}
+        run: |
+          echo "classification=$SCOPE build=$BUILD native=$NATIVE"
+          [[ "$SCOPE" == success ]]
+          case "$BUILD" in
+            true)  [[ "$NATIVE" == success ]] ;;
+            false) [[ "$NATIVE" == skipped ]] ;;
+            *)     exit 1 ;;
+          esac
