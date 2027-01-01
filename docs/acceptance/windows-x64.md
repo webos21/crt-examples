@@ -37,6 +37,10 @@ crt-cli run --project $project -- --smoke
 
 The Network fixture omits `MSG_DONTWAIT` on Windows, where Winsock has no equivalent per-call send flag. The loopback client is waiting for a small fixed response. The Graphics and Web app and test manifests now link `crtmedia` explicitly because the Windows static `crtgfx_skia` bridge references `crtmedia_gpu_frame_release`.
 
+## Hosted Linux CI
+
+Both Linux/x86_64 workflows passed at commit `2ab5d13`. The hosted runs built and tested all nine examples and the Showcase, then launched their relocated packages. [Examples CI](https://github.com/webos21/crt-examples/actions/runs/53152597528) · [Showcase CI](https://github.com/webos21/crt-examples/actions/runs/53152597577)
+
 ## GPU device selection
 
 Graphics reaches `crtgfx_gpu_device_create(0)` and returns `CRTGFX_ERROR_UNSUPPORTED` (`-2`). The Showcase's GPU window setup also fails. The signed SDK's D3D12 backend orders hardware adapters first and requests feature level 12_0 on the selected index. Its WARP fallback during enumeration runs when the adapter list is empty. [SDK producer implementation](https://github.com/webos21/crt/blob/9259232b0783b936bc982ab31d8fc36ec3a1a00f/libcrtgfx/src/arch/windows/gpu_win32.c)
