@@ -37,7 +37,7 @@ crt-cli test --project showcase/crt-showcase
 crt-cli run --project showcase/crt-showcase -- --smoke
 ```
 
-To try a desktop launch, run `crt-cli run --project showcase/crt-showcase` from a Wayland session with a working Vulkan driver. Linux desktop presentation is unverified in this repository.
+To try a desktop launch, run `crt-cli run --project showcase/crt-showcase` from a Wayland session with a working Vulkan driver. One x86_64 host [passed desktop launch, screen content, input, resize, and close](../acceptance/linux-x64.md#interactive-run).
 
 ## Reproduce CI with Docker
 

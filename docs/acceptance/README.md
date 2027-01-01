@@ -8,6 +8,7 @@
 - [EX-04 · CRT Showcase](ex-04-showcase.md) records integrated graphics, native controls, MediaView, and WebView with local and HTTP media playback.
 - [EX-05 · External distribution](ex-05-distribution.md) records fresh Linux/x86_64 installs and offline replay of seven relocated app packages, with links to the passing hosted workflows and artifacts.
 - [Filesystem, threading, and network](dev-core-examples.md) records the three additional Dev SDK builds and launches on Linux/x86_64 and macOS/ARM64, plus the expanded nine-example package replay.
+- [Linux x86_64 native acceptance](linux-x64.md) records a physical Ubuntu host replay and the desktop launch output.
 - [Windows x64 acceptance](windows-x64.md) records the local replay and the GPU and Web worker diagnostics.
 - [Five-host CI acceptance](native-ci.md) records the hosted native matrix and the change classification checks.
 

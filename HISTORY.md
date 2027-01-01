@@ -2,6 +2,12 @@
 
 Completed work is recorded by date. The [monthly archive](docs/history/README.md) preserves earlier entries. Current work belongs in [TODO](TODO.md).
 
+## 2027-01-02
+
+### Replay Linux x86_64 on a physical host
+
+All nine examples and the Showcase passed the native build, test, and smoke replay. The five GUI projects ran on Wayland with Vulkan. Screen content and resize were confirmed by the user, and input, close, and Web worker shutdown were logged. [Linux acceptance](docs/acceptance/linux-x64.md)
+
 ## 2027-01-01
 
 ### Align documentation ownership and native CI
