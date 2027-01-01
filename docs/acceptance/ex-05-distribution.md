@@ -25,6 +25,15 @@ Both workflows passed on 2026-12-31 UTC at `2fddd85a0f88baac56ead66810265beaa440
 | [Examples CI](https://github.com/webos21/crt-examples/actions/runs/52902501629) | Passed · six relocated example packages. The Web example rendered its bundled page and all three observed workers exited. | [`crt-examples-linux-x86_64`](https://github.com/webos21/crt-examples/actions/runs/52902501629/artifacts/18302759543) |
 | [Showcase CI](https://github.com/webos21/crt-examples/actions/runs/52902501740) | Passed · the relocated Showcase tested composition, playback controls, and the exit of all three observed Web workers. | [`crt-showcase-linux-x86_64`](https://github.com/webos21/crt-examples/actions/runs/52902501740/artifacts/18304721207) |
 
+### Replay at `d062f88`
+
+Both hosted workflows passed on 2027-01-01 UTC at `d062f8828e53562f0cbdf6f736b9388df4f4b4e5`. The runners packaged the apps and replayed them after relocation in an offline Linux/x86_64 runtime container. [Tested commit](https://github.com/webos21/crt-examples/commit/d062f8828e53562f0cbdf6f736b9388df4f4b4e5)
+
+| Workflow | Hosted result | Uploaded artifact |
+| --- | --- | --- |
+| [Examples CI](https://github.com/webos21/crt-examples/actions/runs/53088425786) | Passed · all nine examples reported `PASS relocated`. | [`crt-examples-linux-x86_64`](https://github.com/webos21/crt-examples/actions/runs/53088425786/artifacts/18381580617) |
+| [Showcase CI](https://github.com/webos21/crt-examples/actions/runs/53088425748) | Passed · the relocated Showcase ran successfully. `crtweb_host`, `WebProcess`, and `NetworkProcess` exited. | [`crt-showcase-linux-x86_64`](https://github.com/webos21/crt-examples/actions/runs/53088425748/artifacts/18380667926) |
+
 ## Replay
 
 ```sh
