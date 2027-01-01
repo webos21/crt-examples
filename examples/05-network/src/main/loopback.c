@@ -72,9 +72,15 @@ static bool send_response(int peer) {
                                 "HTTP/1.1 200 OK\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
                                 sizeof(expected_body) - 1, expected_body);
     if (length < 0 || (size_t)length >= sizeof(response)) return false;
+#if defined(_WIN32)
+    // Winsock does not support MSG_DONTWAIT. The loopback client is waiting for this small reply.
+    const int send_flags = MSG_NOSIGNAL;
+#else
+    const int send_flags = MSG_NOSIGNAL | MSG_DONTWAIT;
+#endif
     size_t sent = 0;
     while (sent < (size_t)length) {
-        const ssize_t count = send(peer, response + sent, (size_t)length - sent, MSG_NOSIGNAL | MSG_DONTWAIT);
+        const ssize_t count = send(peer, response + sent, (size_t)length - sent, send_flags);
         if (count <= 0) return false;
         sent += (size_t)count;
     }

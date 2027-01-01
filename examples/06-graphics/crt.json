@@ -13,14 +13,14 @@
       "name": "graphics",
       "kind": "executable",
       "sources": ["src/main/main.cpp", "src/main/scene.cpp"],
-      "sdk_libraries": ["crtgfx_skia"]
+      "sdk_libraries": ["crtgfx_skia", "crtmedia"]
     }
   ],
   "tests": [
     {
       "name": "scene-test",
       "sources": ["src/test/scene_test.cpp", "src/main/scene.cpp"],
-      "sdk_libraries": ["crtgfx_skia"]
+      "sdk_libraries": ["crtgfx_skia", "crtmedia"]
     }
   ]
 }

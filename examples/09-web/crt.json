@@ -13,14 +13,14 @@
       "name": "web",
       "kind": "executable",
       "sources": ["src/main/main.cpp", "src/main/local_page.cpp"],
-      "sdk_libraries": ["crtgfx_skia", "crtweb_view"]
+      "sdk_libraries": ["crtgfx_skia", "crtweb_view", "crtmedia"]
     }
   ],
   "tests": [
     {
       "name": "page-test",
       "sources": ["src/test/page_test.cpp", "src/main/local_page.cpp"],
-      "sdk_libraries": ["crtgfx_skia", "crtweb_view"]
+      "sdk_libraries": ["crtgfx_skia", "crtweb_view", "crtmedia"]
     }
   ]
 }
