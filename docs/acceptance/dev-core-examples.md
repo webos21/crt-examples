@@ -24,4 +24,8 @@ python3 scripts/verify-examples.py verify --suite examples --output /tmp/crt-exa
 
 The local run of the [Examples CI](../../.github/workflows/examples-ci.yml) command built nine projects, moved the SDK store, then rebuilt, tested, and packaged the projects without changing their resolved locks. The replay verified all nine archive checksums, unpacked the packages to a path containing spaces, and launched them from a separate directory. The network example used an ephemeral port on `127.0.0.1` with Docker `--network none`. The relocated binary supplied the HTTP fixture itself.
 
-The [published GitHub Actions runs](ex-05-distribution.md#github-actions) record the earlier six-example suite and Showcase. The nine-example results above are from the local Examples CI command.
+## Hosted Examples CI
+
+On 2027-01-01 UTC, Examples CI passed at commit `3006992abdca65d0ad6432680ca39fc13e253597`. The GitHub-hosted `ubuntu-24.04` runner built, tested, and packaged all nine examples. Every archive launched successfully after relocation into the offline Linux/x86_64 runtime container. [Examples CI run](https://github.com/webos21/crt-examples/actions/runs/53082338406)
+
+The uploaded artifact contains nine app archives and their SHA-256 files, `build-results.json`, and `relocation.log`. A download check confirmed all nine archive digests, successful test outcomes, and one `PASS relocated` entry per example. [Package artifact `crt-examples-linux-x86_64`](https://github.com/webos21/crt-examples/actions/runs/53082338406/artifacts/18377599732)
