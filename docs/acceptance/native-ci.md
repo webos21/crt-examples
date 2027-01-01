@@ -21,3 +21,5 @@ Local Git fixtures verified both push and pull request documentation-only diffs,
 ## Documentation-only push check
 
 Push a documentation-only commit separately from any code or workflow changes. Open the Examples and Showcase runs for that commit and check that `changes` succeeds, `Native` is skipped, and `CI gate` succeeds. The gate log should report `classification=success build=false native=skipped`.
+
+Commit `839c3df` changed only this Markdown file and was pushed separately to `main`. In both workflows, `changes` succeeded, `Native` was skipped without allocating a build runner, and `CI gate` succeeded. Both gate logs recorded `classification=success build=false native=skipped`. [Examples CI](https://github.com/webos21/crt-examples/actions/runs/53159786361) · [Showcase CI](https://github.com/webos21/crt-examples/actions/runs/53159786256)
