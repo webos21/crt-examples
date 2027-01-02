@@ -13,3 +13,8 @@ crt-cli run --project .
 ```
 
 In the window, look for the **Local CRT WebView** heading and the **Offline page** label. Close the window to shut down the worker. The headless `page-test` uses the same bundled page and real Web runtime, checks a successful load, the document title, and the background pixel, and checks that WebView shuts down before its forced-stop timeout.
+
+The headless test does not verify rendered glyphs. Windows x64 with the
+published serial-2 SDK passed that test on the second host but showed no
+WebView text on the desktop. See the
+[font diagnosis and unpublished fix](../../docs/acceptance/windows-x64.md#webview-text-diagnosis).

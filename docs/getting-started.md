@@ -4,9 +4,9 @@ Use CRT-CLI 0.7.0 with Dev SDK 0.6.0 for [Hello C](../examples/01-hello-c/README
 
 | Quick Start | Repository evidence |
 | --- | --- |
-| [Linux](quick-start/linux.md) | x86_64 headless builds, tests, and relocated packages. The guide also lists the upstream ARM64 releases. |
+| [Linux](quick-start/linux.md) | Hosted headless verification on x64 and arm64; physical desktop and offline package relocation on x64 only, in separate runs. |
 | [macOS](quick-start/macos.md) | ARM64 headless builds and native Full SDK windows, including the Showcase. |
-| [Windows](quick-start/windows.md) | Local x64 Dev runs, Full SDK builds, and mixed headless and desktop results. [Acceptance evidence](acceptance/windows-x64.md) |
+| [Windows](quick-start/windows.md) | Hosted headless verification on x64 and arm64. Physical x64 shows mixed desktop results. [Acceptance evidence](acceptance/windows-x64.md) |
 
 Clone the examples and run the Quick Start commands from the repository root.
 

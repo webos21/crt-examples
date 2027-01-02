@@ -20,7 +20,9 @@ CRT-CLI 0.7.0 consumes the installable serial-2 Full SDK artifacts. Use the exac
 
 ## Verified coverage
 
-The table records this repository's results for the release baseline above. **Unverified** means there is no recorded repository run for that host and mode.
+The table records this repository's results for the release baseline above.
+Headless passes are not desktop or editor qualification. **Unverified** means
+there is no recorded repository run for that host and mode.
 
 | Host | Dev build, test, run | Full build and headless run | Native desktop | Relocated packages | Showcase VSIX |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +34,11 @@ The table records this repository's results for the release baseline above. **Un
 
 Native macOS acceptance covered Metal presentation, resize, pointer and keyboard input, local video and Web content, and Web worker shutdown. The Showcase also verified local and loopback HTTP playback. Linux CI verified headless behavior and the bundled Web worker shutdown in the relocated Web and Showcase archives. [Native Showcase evidence](acceptance/ex-04-showcase.md#macos-desktop-replay) · [Distribution evidence](acceptance/ex-05-distribution.md#results)
 
-The hosted matrix adds headless coverage for Linux ARM64 and Windows x64 and ARM64. On the physical Windows x64 machine, a follow-up run with the native CI driver passed all headless checks. The original desktop and worker diagnostics retain their specific run conditions. [Five-host CI evidence](acceptance/native-ci.md) · [Windows acceptance evidence](acceptance/windows-x64.md)
+The hosted matrix covers headless builds, tests and launches of all nine
+examples and the Showcase on five hosts. On Windows x64 a headless pass
+does not clear the recorded desktop failures: the Web test checks the title
+and background, not text glyphs. A CRT DLL replacement in a copy of the
+SDK verified the font fix on the second host, but is not a new public pin.
+[Five-host CI evidence](acceptance/native-ci.md) · [Windows acceptance evidence](acceptance/windows-x64.md)
 
 Upstream tracks its own CLI and SDK replays and editor coverage for the published hosts. [CRT-CLI 0.7.0 release replay](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#cli-070-public-release-with-dev-and-full-sdk-060-p2-04-2026-12-30) · [CRT for VS Code release coverage](https://github.com/webos21/crt-vscode#install-050)

@@ -6,7 +6,9 @@
 - [EX-02 · Graphics and UI](ex-02-graphics-ui.md) records Full SDK builds and headless tests on both hosts and native window rendering, resize, and input on macOS/ARM64.
 - [EX-03 · Media and Web](ex-03-media-web.md) records Full SDK builds and headless tests, local media playback, local WebView rendering, and worker shutdown.
 - [EX-04 · CRT Showcase](ex-04-showcase.md) records integrated graphics, native controls, MediaView, and WebView with local and HTTP media playback.
-- [EX-05 · External distribution](ex-05-distribution.md) records fresh Linux/x86_64 installs and offline replay of seven relocated app packages, with links to the passing hosted workflows and artifacts.
+- [EX-05 · External distribution](ex-05-distribution.md) records the initial
+  seven-package replay and the later Linux/x86_64 hosted relocation of all
+  nine examples and the Showcase, with links to runs and artifacts.
 - [Filesystem, threading, and network](dev-core-examples.md) records the three additional Dev SDK builds and launches on Linux/x86_64 and macOS/ARM64, plus the expanded nine-example package replay.
 - [Linux x86_64 native acceptance](linux-x64.md) records a physical Ubuntu host replay and the desktop launch output.
 - [Windows x64 acceptance](windows-x64.md) records the local replay and the GPU and Web worker diagnostics.

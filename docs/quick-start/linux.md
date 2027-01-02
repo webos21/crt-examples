@@ -1,6 +1,10 @@
 # Linux Quick Start
 
-The repository verified x86_64 headless builds and package relocation using Ubuntu 26.04.1 LTS with Clang, LLD, and LLVM 21.1.8. Upstream also publishes ARM64 (`aarch64`) releases for Ubuntu 26.04 with glibc 2.43. The examples in this repository are unverified on Linux/ARM64. [Repository coverage](../compatibility.md#verified-coverage) · [Upstream host requirements](https://github.com/webos21/crt-cli#download-crt-cli-070)
+Hosted headless build, test and smoke passed on Linux x86_64 and ARM64
+(`aarch64`). Package relocation was verified only on x86_64, separately from
+the physical Ubuntu 26.04.1 desktop replay. The ARM64 desktop, package
+relocation and editor paths are unverified.
+[Repository coverage](../compatibility.md#verified-coverage) · [Upstream host requirements](https://github.com/webos21/crt-cli#download-crt-cli-070)
 
 | Architecture | CRT-CLI 0.7.0 | Dev SDK 0.6.0 | Full SDK 0.6.0 serial 2 |
 | --- | --- | --- | --- |

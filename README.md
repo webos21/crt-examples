@@ -2,7 +2,10 @@
 
 `crt-examples` is an independent consumer of the public CRT SDK. The examples, Showcase, and acceptance tests exercise the SDK as an external developer receives it. Every example uses public headers, libraries, and released tools from a checkout of this repository alone.
 
-Build Hello C and Hello C++ with the public Development SDK, or open the Graphics, Media, UI, and Web examples with the Full SDK. The [CRT Showcase](showcase/crt-showcase/README.md) combines the Full SDK features in a single native window. Start with the [documentation index](docs/README.md).
+Build the first five examples with the public Dev SDK 0.6.0, and the Graphics,
+Media, UI, Web and [CRT Showcase](showcase/crt-showcase/README.md) projects with
+Full SDK 0.6.0 serial 2. Both use CRT-CLI 0.7.0. Start with the
+[Quick Starts](docs/getting-started.md) or the [documentation index](docs/README.md).
 
 ## Repositories
 
@@ -28,7 +31,16 @@ Build Hello C and Hello C++ with the public Development SDK, or open the Graphic
 | [09-web](examples/09-web/README.md) | Full | CRT WebView and its worker runtime |
 | [crt-showcase](showcase/crt-showcase/README.md) | Full | Integrated graphics, media, UI, and Web reference app |
 
-Each implemented project builds from its own directory and carries its own `crt.json`, `crt.lock`, and reviewed SDK pin.
+Each project builds from its own directory. Its `crt.json` declares the SDK
+profile and version, and its checked-in `crt.lock` is unresolved so the first
+build can bind it to the installed host SDK. Exact verification inputs are
+recorded in the [acceptance pins](scripts/acceptance-pins.json).
+
+The nine examples and Showcase passed headless checks on five native hosts.
+Linux/x86_64 is the verified package-relocation host. Desktop and editor
+coverage are narrower; some Windows desktop runs exposed GPU or Web issues
+that the headless checks do not cover. See [STATUS](STATUS.md) for the
+verified scope and [TODO](TODO.md) for the follow-ups.
 
 ## Documentation
 

@@ -18,6 +18,9 @@ crt-cli run --project .
 
 Use the [macOS Quick Start](../../docs/quick-start/macos.md#build-and-run) or [Windows Quick Start](../../docs/quick-start/windows.md#build-and-run-hello-c) for the host `--os-sdk` option. The headless test checks the three composited surfaces, exercises the CRT UI adapter to pause and resume the media, and shuts down the SDK Web worker. The desktop run uses the host GPU and a native desktop session. Linux desktop launch requires Wayland and Vulkan.
 
+On Windows x64, the headless pass does not prove desktop WebView text or
+GPU compatibility. See the [two desktop replays](../../docs/acceptance/windows-x64.md).
+
 The default eight-second video is bundled with the app. To use HTTP, serve `assets/signal.mp4` from a server with byte-range support and pass its URL. CRT selects the first supported video track and presents its pictures using the media clock.
 
 ```text

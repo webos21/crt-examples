@@ -1,6 +1,10 @@
 # Windows Quick Start
 
-Use native x64 or ARM64 inputs to try Hello C. The repository's x64 replay covers all example builds, the Dev runs, and selected desktop results. ARM64 and Windows package relocation remain unverified. [Windows x64 replay](../acceptance/windows-x64.md) · [Upstream release qualification](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#cli-070-public-release-with-dev-and-full-sdk-060-p2-04-2026-12-30)
+Use native x64 or ARM64 inputs to try Hello C. Both passed hosted headless
+checks; desktop results are recorded only for x64 and differ by machine.
+Neither Windows host has a package relocation result. With the public Full
+SDK serial 2, a Windows Web smoke pass does not guarantee rendered text.
+[Headless CI](../acceptance/native-ci.md) · [Windows x64 desktop results](../acceptance/windows-x64.md)
 
 | Architecture | CRT-CLI 0.7.0 | Dev SDK 0.6.0 | Full SDK 0.6.0 serial 2 |
 | --- | --- | --- | --- |
