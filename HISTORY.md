@@ -4,6 +4,10 @@ Completed work is recorded by date. The [monthly archive](docs/history/README.md
 
 ## 2027-01-02
 
+### Replay Windows x64 on a second host
+
+With LLVM 22.1.8, all nine examples and the Showcase passed the native build, test, and smoke replay. Graphics, Media, and UI passed on the desktop. WebView text was missing in Web and the Showcase, traced to the relative font directory in the Full SDK font configuration. [Windows acceptance](docs/acceptance/windows-x64.md#second-host-replay-2027-01-02)
+
 ### Replay Linux x86_64 on a physical host
 
 All nine examples and the Showcase passed the native build, test, and smoke replay. The five GUI projects ran on Wayland with Vulkan. Screen content and resize were confirmed by the user, and input, close, and Web worker shutdown were logged. [Linux acceptance](docs/acceptance/linux-x64.md)

@@ -62,3 +62,53 @@ Windows package relocation and Showcase VSIX coverage were outside this replay.
 On the same Windows x64 machine, the native driver replay at `6fdc13d` built, tested, and ran all nine examples and the Showcase with the same signed releases. The isolated run used a short temporary path, set `TMPDIR`, and created a fresh SDK store under an isolated Windows user profile. The Web smoke check verified the bundled page and shut down its worker in 695 ms. The Showcase completed headless composition and shut down its Web worker in 670 ms.
 
 The follow-up exercised headless launches. The earlier native GPU limitation and Web abort remain recorded for their original run conditions. [Native replay procedure](../../scripts/README.md#native-verification) · [Hosted results](native-ci.md)
+
+## Second host replay (2027-01-02)
+
+A second physical Windows x64 machine replayed all nine examples and the Showcase at `4d003a6` with the same CLI, Dev SDK, and Full SDK releases listed above. The headless driver passed every build, test, and smoke launch. The desktop session showed one new failure: WebView text is missing in Web and the Showcase.
+
+| Host input | Value |
+| --- | --- |
+| OS | Windows 11 Pro 24H2 (build 26100.9711), x64 |
+| CPU and GPU | Intel Core i7-8700, Intel UHD Graphics 630 (driver 31.0.101.2140) |
+| Session | Remote Desktop |
+| LLVM | 22.1.8 (`x86_64-pc-windows-msvc`) |
+| Windows SDK import libraries | 10.0.28000.0, `um/x64` |
+| Driver tools | Python 3.11.9, OpenSSL 3.6.1 |
+
+The [driver instructions](../../scripts/README.md#native-verification) ask for Python 3.12 or newer. This run used 3.11.9 with the repository driver unchanged. A local wrapper only stopped the driver from deleting its work directory, so the desktop launches could reuse the builds.
+
+```powershell
+python scripts/verify-examples.py native --host win-x64 `
+  --llvm-bin 'C:\Program Files\LLVM\bin' --output C:\crtv\out
+# Desktop launches, with the driver's isolated USERPROFILE and short TEMP
+crt-cli run --project $project
+```
+
+### Desktop results
+
+| Project | Observed |
+| --- | --- |
+| 06 Graphics | Passed. The scene was presented at 640x360 on GPU backend 1, presented again at 1920x1009 after maximize, and the window closed cleanly. |
+| 07 Media | Passed. Video was visible, 48 frames were presented with zero dropped, and the window closed cleanly. |
+| 08 UI | Passed. A click advanced the count from 2 to 3 and Enter advanced it to 4. The log shows the count had moved from 0 to 2 before the automated input. |
+| 09 Web | Failed on text. The page background, panel, and badge were drawn with no text, before and after maximize. The worker shut down in 701 ms. |
+| CRT Showcase | Failed on WebView text. Native text, graphics, video replay and pause, and maximize worked. The WebView panel had no text. The worker stopped in 674 ms. |
+
+The Web smoke check passed on this host. It verifies the page title and one background pixel, so it does not detect missing text.
+
+### WebView text diagnosis
+
+The Web application was also launched directly, with the Web runtime variables set to the installed SDK as CRT-CLI sets them. The SDK and the CLI were not modified.
+
+| Launch | Text |
+| --- | --- |
+| SDK `share/crt/web-fonts.conf` | Missing |
+| Same, with `HOME` set to the isolated profile | Missing |
+| A copy of the file with the relative font `<dir>` replaced by the absolute `/c/...` path | Rendered |
+
+The shipped file names its fonts with `<dir prefix="relative">../fonts/crtweb</dir>`, and the font files were present. Replacing that entry restores the text. The producer traced the cause to the Windows CRT `realpath()`, which returned a `C:\\...` path for the `/c/...` configuration path, so fontconfig treated the font directory as relative. The successful launch also reported `Fontconfig error: No writable cache directories`, listing a producer build path and `/.cache/fontconfig`.
+
+The D3D12 device creation failure and the Web host abort from the first replay did not occur on this machine. HTTP stream playback, package relocation, and the VSIX were not exercised.
+
+A `libc.dll` with the producer fix, swapped into a copy of the Full SDK, drew all Web text with the shipped configuration. The fix is not in a published SDK, so the released inputs above still show no text.
